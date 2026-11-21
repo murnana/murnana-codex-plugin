@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "murnana-tech-docs",
+  "version": "0.0.3",
+  "description": "Helpers for writing technical documents (CHANGELOG, etc.)",
+  "author": {
+    "name": "murnana"
+  },
+  "repository": "https://github.com/murnana/murnana-codex-plugin",
+  "license": "0BSD",
+  "keywords": [
+    "documentation",
+    "changelog",
+    "Keep a Changelog"
+  ]
+}

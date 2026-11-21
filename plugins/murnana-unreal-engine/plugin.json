@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "murnana-unreal-engine",
+  "version": "0.0.3",
+  "description": "Unreal Engine knowledges",
+  "author": {
+    "name": "murnana"
+  },
+  "repository": "https://github.com/murnana/murnana-codex-plugin",
+  "license": "0BSD",
+  "keywords": [
+    "Unreal Engine",
+    "UE"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "murnana-agent-config",
+  "version": "0.2.0",
+  "description": "Helpers for authoring Claude Code configuration (rules, skills, subagents, etc.)",
+  "author": {
+    "name": "murnana"
+  },
+  "repository": "https://github.com/murnana/murnana-codex-plugin",
+  "license": "0BSD",
+  "keywords": [
+    "Claude Code",
+    "rules",
+    "skills",
+    "subagents",
+    "CLAUDE.md"
+  ]
+}
