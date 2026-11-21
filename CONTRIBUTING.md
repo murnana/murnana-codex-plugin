@@ -66,6 +66,10 @@ python3 -m json.tool .agents/plugins/marketplace.json >/dev/null
 python3 -m json.tool plugins/<plugin-name>/plugin.json >/dev/null
 ```
 
+Pull Request を `develop` または `main` に向けると、GitHub Actions の `Check plugins` がマーケットプレイスと全プラグインの JSON、ローカルプラグインの参照先、スキルの基本 frontmatter、README のプラグイン一覧を確認します。また、`develop` 向け PR で既存プラグインのバージョンが変わっていないことと、`main` 向けリリース PR で変更した既存プラグインのバージョンが上がっていることも確認します。
+
+このチェックはバージョン番号が変更内容に対して適切か、Codex Desktop で意図どおり動くかまでは判断しません。リリース PR では SemVer の上げ幅を確認し、開発 PR では引き続きローカルマーケットプレイスから動作を確認してください。
+
 ローカルで動作を確認する場合は、このリポジトリーをローカルマーケットプレイスとして追加します。
 
 ```sh
@@ -81,7 +85,7 @@ codex plugin marketplace add .
 1. 変更のあったプラグインを調べます: `git diff --name-only origin/main...origin/develop -- plugins/`
 2. 該当プラグインの `plugins/<plugin-name>/plugin.json` の `version` を上げます。
 3. プラグインのスキルや利用方法に変更があれば、ルートの `README.md` も更新します。マーケットプレイス定義にはバージョンを重複して記載しません。
-4. 変更したプラグインの JSON とマーケットプレイスの JSON を検証し、`main` にマージします。
+4. GitHub Actions の `Check plugins` が成功し、SemVer の上げ幅が変更内容に合うことを確認してから `main` にマージします。
 5. バージョン更新が `develop` にも反映されるよう、`main` を `develop` にマージします。
 
 Git のタグと GitHub Release は使いません。プラグインごとにバージョンが違うため、リポジトリー単位のタグは意味を持たず、プラグインごとのタグは数が増えて見通しが悪くなるためです。バージョンは各 `plugin.json` で管理します。
