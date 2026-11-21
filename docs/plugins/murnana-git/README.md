@@ -1,6 +1,6 @@
 # murnana-git
 
-Git workflow helpers
+Gitの作業を支援するツールです。
 
 ## インストール
 
@@ -10,8 +10,8 @@ Git workflow helpers
 
 | スキル | 概要 | 詳細 |
 |---|---|---|
-| `commit` | Split the working tree into one-why commits and create them after approval. | [commit.md](commit.md) |
-| `gitignore` | Create or update a .gitignore from the templates in murnana/gitignore, keeping each template in a marked block that can be refreshed later. | [gitignore.md](gitignore.md) |
+| `commit` | 作業ツリーの変更を理由ごとにコミットへ分け、承認後に作成します。 | [commit.md](commit.md) |
+| `gitignore` | murnana/gitignoreのテンプレートを使って`.gitignore`を作成・更新します。後から更新できるよう、各テンプレートを管理用マーカーで囲みます。 | [gitignore.md](gitignore.md) |
 
 ## 構成
 

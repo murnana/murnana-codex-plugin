@@ -1,6 +1,6 @@
 # murnana-github
 
-GitHub workflow helpers
+GitHubでの作業を支援するツールです。
 
 ## インストール
 
@@ -10,11 +10,11 @@ GitHub workflow helpers
 
 | スキル | 概要 | 詳細 |
 |---|---|---|
-| `large-file-guard` | Explain and configure the bundled Codex hook that warns about large GitHub files and blocks files GitHub rejects. | [large-file-guard.md](large-file-guard.md) |
-| `pr-create` | Push the current branch and create a pull request (or stacked PRs) after approval. | [pr-create.md](pr-create.md) |
-| `stack-create` | Create a stack of pull requests (GitHub Stacked PRs) with gh stack | [stack-create.md](stack-create.md) |
-| `stack-pr-message` | Write titles and bodies for every PR in a GitHub stack and apply them with gh pr edit | [stack-pr-message.md](stack-pr-message.md) |
-| `stack-rebase` | Cascade-rebase a GitHub stack with gh stack rebase / sync, resolve conflicts, and push | [stack-rebase.md](stack-rebase.md) |
+| `large-file-guard` | 同梱のCodexフックについて説明し、設定を支援します。このフックはGitHub上で大きなファイルに警告し、GitHubが受け付けないファイルをブロックします。 | [large-file-guard.md](large-file-guard.md) |
+| `pr-create` | 現在のブランチをプッシュし、承認後にプルリクエスト（またはスタック形式のプルリクエスト）を作成します。 | [pr-create.md](pr-create.md) |
+| `stack-create` | `gh stack`を使って、GitHubのスタック形式のプルリクエストを作成します。 | [stack-create.md](stack-create.md) |
+| `stack-pr-message` | GitHubのスタックに含まれる各プルリクエストのタイトルと本文を作成し、`gh pr edit`で反映します。 | [stack-pr-message.md](stack-pr-message.md) |
+| `stack-rebase` | `gh stack rebase`または`sync`を使ってGitHubのスタックを順にリベースし、競合を解決してプッシュします。 | [stack-rebase.md](stack-rebase.md) |
 
 ## 構成
 

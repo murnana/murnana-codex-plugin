@@ -1,12 +1,12 @@
-# terms-checker
+# Unity規約への適合確認
 
-Read-only check of a Unity-related tool, plugin, skill, UPM package or project against Unity's current legal terms (Terms of Service, Editor terms, trademark and package guidelines, docs license), reporting risks with clause citations. Use when asked whether something violates Unity's terms, or before publishing a tool that names Unity, drives the Editor/CLI/Hub, fetches Unity docs or ships Unity content.
+Unity関連のツール、プラグイン、スキル、UPMパッケージ、プロジェクトが、Unityの現行規約（利用規約、Editorの規約、商標・パッケージのガイドライン、ドキュメントライセンス）に適合するか読み取り専用で確認し、条項を引用してリスクを報告します。Unityの規約違反にあたるか尋ねられた場合や、Unityに言及するツール、Editor・CLI・Hubを操作するツール、Unityのドキュメントを取得するツール、Unityコンテンツを同梱するツールを公開する前に使います。
 
-Use this skill by describing the task in the conversation and providing any target paths, scope, or preferences that are not already clear. Codex loads the workflow from [`SKILL.md`](../../../plugins/murnana-unity/skills/terms-checker/SKILL.md).
+会話で依頼内容を伝え、まだ明確でない場合は対象パス、範囲、希望も指定してください。Codexは[`SKILL.md`](../../../plugins/murnana-unity/skills/terms-checker/SKILL.md)から手順を読み込みます。
 
-## Workflow
+## 手順概要
 
-- Inputs
-- Known points (snapshot 2026-10-24, verify every time)
+- 入力
+- 既知の事項（2026-10-24時点。毎回確認すること）
 
-Keep the instructions in the source skill as the authority; this page is a user-facing summary.
+詳細な手順は元のスキルを正とし、このページでは利用者向けに概要を説明します。

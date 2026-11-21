@@ -1,6 +1,6 @@
 # murnana-unity
 
-Helpers for working with the Unity Editor (launch a project on a chosen platform, check work against Unity's terms, etc.)
+Unity Editorでの作業（指定プラットフォームでのプロジェクト起動、Unityの規約への適合確認など）を支援するツールです。
 
 ## インストール
 
@@ -10,8 +10,8 @@ Helpers for working with the Unity Editor (launch a project on a chosen platform
 
 | スキル | 概要 | 詳細 |
 |---|---|---|
-| `launch` | Launches a Unity project in the Unity Editor on a chosen platform, and saves the first platform given as the project default. | [launch.md](launch.md) |
-| `terms-checker` | Read-only check of a Unity-related tool, plugin, skill, UPM package or project against Unity's current legal terms (Terms of Service, Editor terms, trademark and package guidelines, docs license), reporting risks with clause citations. Use when asked whether something violates Unity's terms, or before publishing a tool that names Unity, drives the Editor/CLI/Hub, fetches Unity docs or ships Unity content. | [terms-checker.md](terms-checker.md) |
+| `launch` | 指定したプラットフォームでUnity Editorからプロジェクトを起動し、最初に指定されたプラットフォームをプロジェクトの既定値として保存します。 | [launch.md](launch.md) |
+| `terms-checker` | Unity関連のツール、プラグイン、スキル、UPMパッケージ、プロジェクトが、Unityの現行規約（利用規約、Editorの規約、商標・パッケージのガイドライン、ドキュメントライセンス）に適合するか読み取り専用で確認し、条項を引用してリスクを報告します。Unityの規約違反にあたるか尋ねられた場合や、Unityに言及するツール、Editor・CLI・Hubを操作するツール、Unityのドキュメントを取得するツール、Unityコンテンツを同梱するツールを公開する前に使います。 | [terms-checker.md](terms-checker.md) |
 
 ## 構成
 

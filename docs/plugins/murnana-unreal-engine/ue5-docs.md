@@ -1,12 +1,12 @@
-# ue5-docs
+# Unreal Engine 5公式ドキュメントの検索
 
-Answer Unreal Engine 5 questions (features, C++ API, Blueprint, errors, settings) from Epic's official documentation via web search. Use before answering any UE5 question, even if the user doesn't ask for docs.
+Epicの公式ドキュメントをウェブ検索し、Unreal Engine 5の機能、C++ API、Blueprint、エラー、設定に関する質問に回答します。ユーザーからドキュメントの指定がなくても、UE5に関する質問への回答前に使います。
 
-Use this skill by describing the task in the conversation and providing any target paths, scope, or preferences that are not already clear. Codex loads the workflow from [`SKILL.md`](../../../plugins/murnana-unreal-engine/skills/ue5-docs/SKILL.md).
+会話で依頼内容を伝え、まだ明確でない場合は対象パス、範囲、希望も指定してください。Codexは[`SKILL.md`](../../../plugins/murnana-unreal-engine/skills/ue5-docs/SKILL.md)から手順を読み込みます。
 
-## Workflow
+## 手順概要
 
-- Rules
+- ルール
 - <トピック>
 
-Keep the instructions in the source skill as the authority; this page is a user-facing summary.
+詳細な手順は元のスキルを正とし、このページでは利用者向けに概要を説明します。

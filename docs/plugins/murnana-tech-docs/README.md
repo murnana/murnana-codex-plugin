@@ -1,6 +1,6 @@
 # murnana-tech-docs
 
-Helpers for writing technical documents (CHANGELOG, etc.)
+技術文書（CHANGELOGなど）の作成を支援するツールです。
 
 ## インストール
 
@@ -10,7 +10,7 @@ Helpers for writing technical documents (CHANGELOG, etc.)
 
 | スキル | 概要 | 詳細 |
 |---|---|---|
-| `changelog-write` | Create or update CHANGELOG.md following the latest Keep a Changelog, and cut a release section when asked. | [changelog-write.md](changelog-write.md) |
+| `changelog-write` | 最新のKeep a Changelogに沿って`CHANGELOG.md`を作成・更新します。依頼に応じてリリース用の節も作成します。 | [changelog-write.md](changelog-write.md) |
 
 ## 構成
 

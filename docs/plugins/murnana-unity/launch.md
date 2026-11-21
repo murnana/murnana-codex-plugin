@@ -1,15 +1,15 @@
-# launch
+# Unityプロジェクトの起動
 
-Launches a Unity project in the Unity Editor on a chosen platform, and saves the first platform given as the project default.
+指定したプラットフォームでUnity Editorからプロジェクトを起動し、最初に指定されたプラットフォームをプロジェクトの既定値として保存します。
 
-Use this skill by describing the task in the conversation and providing any target paths, scope, or preferences that are not already clear. Codex loads the workflow from [`SKILL.md`](../../../plugins/murnana-unity/skills/launch/SKILL.md).
+会話で依頼内容を伝え、まだ明確でない場合は対象パス、範囲、希望も指定してください。Codexは[`SKILL.md`](../../../plugins/murnana-unity/skills/launch/SKILL.md)から手順を読み込みます。
 
-## Workflow
+## 手順概要
 
-- Gotchas
+- 注意点
 
-## Supporting files
+## 関連資料
 
 - [`references/editor-cli.md`](../../../plugins/murnana-unity/skills/launch/references/editor-cli.md)
 
-Keep the instructions in the source skill as the authority; this page is a user-facing summary.
+詳細な手順は元のスキルを正とし、このページでは利用者向けに概要を説明します。

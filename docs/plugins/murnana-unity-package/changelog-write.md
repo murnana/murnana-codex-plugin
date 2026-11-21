@@ -1,15 +1,15 @@
-# changelog-write
+# 変更履歴の作成・更新
 
-Write or update the CHANGELOG.md of a Unity Package Manager (UPM) package (a folder whose package.json has a reverse-domain name such as com.company.pkg), or cut its release and bump the version in package.json. Use for UPM package changelogs, release notes and releases. Not for npm packages or Codex plugins, a Unity project's bundleVersion, or Packages/manifest.json.
+Unity Package Manager（UPM）パッケージ（`package.json`に`com.company.pkg`のような逆ドメイン形式の名前を持つフォルダー）の`CHANGELOG.md`を作成・更新します。または、リリースを準備して`package.json`のバージョンを更新します。UPMパッケージの変更履歴、リリースノート、リリースに使います。npmパッケージ、Codexプラグイン、Unityプロジェクトの`bundleVersion`、`Packages/manifest.json`は対象外です。
 
-Use this skill by describing the task in the conversation and providing any target paths, scope, or preferences that are not already clear. Codex loads the workflow from [`SKILL.md`](../../../plugins/murnana-unity-package/skills/changelog-write/SKILL.md).
+会話で依頼内容を伝え、まだ明確でない場合は対象パス、範囲、希望も指定してください。Codexは[`SKILL.md`](../../../plugins/murnana-unity-package/skills/changelog-write/SKILL.md)から手順を読み込みます。
 
-## Workflow
+## 手順概要
 
-- Gotchas
-- References
+- 注意点
+- 参考資料
 
-## Supporting files
+## 関連資料
 
 - [`references/entry-writing.md`](../../../plugins/murnana-unity-package/skills/changelog-write/references/entry-writing.md)
 - [`references/keep-a-changelog.md`](../../../plugins/murnana-unity-package/skills/changelog-write/references/keep-a-changelog.md)
@@ -17,4 +17,4 @@ Use this skill by describing the task in the conversation and providing any targ
 - [`references/release.md`](../../../plugins/murnana-unity-package/skills/changelog-write/references/release.md)
 - [`references/unity-package.md`](../../../plugins/murnana-unity-package/skills/changelog-write/references/unity-package.md)
 
-Keep the instructions in the source skill as the authority; this page is a user-facing summary.
+詳細な手順は元のスキルを正とし、このページでは利用者向けに概要を説明します。

@@ -1,10 +1,10 @@
-# test-case-writer
+# テストケース作成ワークフロー
 
-Run the test-case workflow for the current language using the test-case-writer entry point.
+この言語向けのテストケース作成手順を実行します。
 
-Use this skill by describing the task in the conversation and providing any target paths, scope, or preferences that are not already clear. Codex loads the workflow from [`SKILL.md`](../../../plugins/murnana-java/skills/test-case-writer/SKILL.md).
+会話で依頼内容を伝え、まだ明確でない場合は対象パス、範囲、希望も指定してください。Codexは[`SKILL.md`](../../../plugins/murnana-java/skills/test-case-writer/SKILL.md)から手順を読み込みます。
 
-## Workflow
+## 手順概要
 
 
-Keep the instructions in the source skill as the authority; this page is a user-facing summary.
+詳細な手順は元のスキルを正とし、このページでは利用者向けに概要を説明します。

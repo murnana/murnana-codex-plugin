@@ -1,17 +1,17 @@
-# commit
+# コミット
 
-Split the working tree into one-why commits and create them after approval.
+作業ツリーの変更を理由ごとにコミットへ分け、承認後に作成します。
 
-Use this skill by describing the task in the conversation and providing any target paths, scope, or preferences that are not already clear. Codex loads the workflow from [`SKILL.md`](../../../plugins/murnana-git/skills/commit/SKILL.md).
+会話で依頼内容を伝え、まだ明確でない場合は対象パス、範囲、希望も指定してください。Codexは[`SKILL.md`](../../../plugins/murnana-git/skills/commit/SKILL.md)から手順を読み込みます。
 
-## Workflow
+## 手順概要
 
-- References
+- 参考資料
 
-## Supporting files
+## 関連資料
 
 - [`references/commit-message.md`](../../../plugins/murnana-git/skills/commit/references/commit-message.md)
 - [`references/project-rules.md`](../../../plugins/murnana-git/skills/commit/references/project-rules.md)
 - [`references/sandbox-signing.md`](../../../plugins/murnana-git/skills/commit/references/sandbox-signing.md)
 
-Keep the instructions in the source skill as the authority; this page is a user-facing summary.
+詳細な手順は元のスキルを正とし、このページでは利用者向けに概要を説明します。

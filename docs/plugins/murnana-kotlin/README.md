@@ -1,6 +1,6 @@
 # murnana-kotlin
 
-Kotlin のコードを書くためのツールキット(KDoc とコードコメントを書くスキル、コードレビューとテストケースを書くスキルとサブエージェント)
+Kotlinのコードを書くためのツールキット（KDoc とコードコメントを書くスキル、コードレビューとテストケースを作成するスキル、サブエージェント）
 
 ## インストール
 
@@ -10,11 +10,11 @@ Kotlin のコードを書くためのツールキット(KDoc とコードコメ�
 
 | スキル | 概要 | 詳細 |
 |---|---|---|
-| `code-reviewer` | Run the review workflow for the current language using the code-reviewer entry point. | [code-reviewer.md](code-reviewer.md) |
-| `comment` | Write, review or clean up Kotlin code comments (KDoc for the API, Why-not comments in implementations). Not for commit messages or prose docs. | [comment.md](comment.md) |
-| `review` | Review Kotlin code, including naming-only checks and pasted snippets, for bugs, memory and resource leaks, project-rule violations and names (judged by the project's rule, else the language developer's convention), reporting without editing. Not for writing comments or commit messages. | [review.md](review.md) |
-| `test-case` | Write, add or review Kotlin unit tests (kotlin.test, JUnit 5, Kotest), one behavior per test, each seen failing once. Not for running an existing suite, fixing production code, or CI setup. | [test-case.md](test-case.md) |
-| `test-case-writer` | Run the test-case workflow for the current language using the test-case-writer entry point. | [test-case-writer.md](test-case-writer.md) |
+| `code-reviewer` | この言語向けのコードレビュー手順を実行します。 | [code-reviewer.md](code-reviewer.md) |
+| `comment` | Kotlinのコードコメントを作成・レビュー・整理します。APIにはKDocを使い、実装には理由を説明するコメントを追加します。コミットメッセージや一般文書は対象外です。 | [comment.md](comment.md) |
+| `review` | Kotlinコードをレビューし、命名だけの確認や貼り付けられたコード片にも対応します。バグ、メモリやリソースのリーク、プロジェクト規則への違反、命名（プロジェクト規則があればそれに従い、なければ言語の慣習に照らす）を調べ、コードは変更せずに報告します。コメントやコミットメッセージの作成は対象外です。 | [review.md](review.md) |
+| `test-case` | Kotlinの単体テスト（kotlin.test、JUnit 5、Kotest）を作成・追加・レビューします。1つのテストで1つの振る舞いを確認し、各テストが一度は失敗することを確かめます。既存テスト一式の実行、製品コードの修正、CIの設定は対象外です。 | [test-case.md](test-case.md) |
+| `test-case-writer` | この言語向けのテストケース作成手順を実行します。 | [test-case-writer.md](test-case-writer.md) |
 
 ## 構成
 

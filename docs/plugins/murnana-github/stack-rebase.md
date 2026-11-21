@@ -1,17 +1,17 @@
-# stack-rebase
+# スタックのリベース
 
-Cascade-rebase a GitHub stack with gh stack rebase / sync, resolve conflicts, and push
+`gh stack rebase`または`sync`を使ってGitHubのスタックを順にリベースし、競合を解決してプッシュします。
 
-Use this skill by describing the task in the conversation and providing any target paths, scope, or preferences that are not already clear. Codex loads the workflow from [`SKILL.md`](../../../plugins/murnana-github/skills/stack-rebase/SKILL.md).
+会話で依頼内容を伝え、まだ明確でない場合は対象パス、範囲、希望も指定してください。Codexは[`SKILL.md`](../../../plugins/murnana-github/skills/stack-rebase/SKILL.md)から手順を読み込みます。
 
-## Workflow
+## 手順概要
 
-- Ground rules (read first)
-- Gotchas
-- References
+- 基本ルール（先に確認）
+- 注意点
+- 参考資料
 
-## Supporting files
+## 関連資料
 
 - [`references/conflict-resolution.md`](../../../plugins/murnana-github/skills/stack-rebase/references/conflict-resolution.md)
 
-Keep the instructions in the source skill as the authority; this page is a user-facing summary.
+詳細な手順は元のスキルを正とし、このページでは利用者向けに概要を説明します。

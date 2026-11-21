@@ -1,14 +1,14 @@
-# pr-create
+# プルリクエストの作成
 
-Push the current branch and create a pull request (or stacked PRs) after approval.
+現在のブランチをプッシュし、承認後にプルリクエスト（またはスタック形式のプルリクエスト）を作成します。
 
-Use this skill by describing the task in the conversation and providing any target paths, scope, or preferences that are not already clear. Codex loads the workflow from [`SKILL.md`](../../../plugins/murnana-github/skills/pr-create/SKILL.md).
+会話で依頼内容を伝え、まだ明確でない場合は対象パス、範囲、希望も指定してください。Codexは[`SKILL.md`](../../../plugins/murnana-github/skills/pr-create/SKILL.md)から手順を読み込みます。
 
-## Workflow
+## 手順概要
 
-- References
+- 参考資料
 
-## Supporting files
+## 関連資料
 
 - [`references/gh-fallback-mcp.md`](../../../plugins/murnana-github/skills/pr-create/references/gh-fallback-mcp.md)
 - [`references/pr-message.md`](../../../plugins/murnana-github/skills/pr-create/references/pr-message.md)
@@ -17,4 +17,4 @@ Use this skill by describing the task in the conversation and providing any targ
 - [`references/sandbox-credentials.md`](../../../plugins/murnana-github/skills/pr-create/references/sandbox-credentials.md)
 - [`references/stack-mode.md`](../../../plugins/murnana-github/skills/pr-create/references/stack-mode.md)
 
-Keep the instructions in the source skill as the authority; this page is a user-facing summary.
+詳細な手順は元のスキルを正とし、このページでは利用者向けに概要を説明します。

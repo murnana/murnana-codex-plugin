@@ -1,15 +1,15 @@
-# review
+# コードレビュー
 
-Review Rust code, including naming-only checks and pasted snippets, for bugs, memory and resource leaks, project-rule violations and names (judged by the project's rule, else the language developer's convention), reporting without editing. Not for writing comments or commit messages.
+Rustコードをレビューし、命名だけの確認や貼り付けられたコード片にも対応します。バグ、メモリやリソースのリーク、プロジェクト規則への違反、命名（プロジェクト規則があればそれに従い、なければ言語の慣習に照らす）を調べ、コードは変更せずに報告します。コメントやコミットメッセージの作成は対象外です。
 
-Use this skill by describing the task in the conversation and providing any target paths, scope, or preferences that are not already clear. Codex loads the workflow from [`SKILL.md`](../../../plugins/murnana-rust/skills/review/SKILL.md).
+会話で依頼内容を伝え、まだ明確でない場合は対象パス、範囲、希望も指定してください。Codexは[`SKILL.md`](../../../plugins/murnana-rust/skills/review/SKILL.md)から手順を読み込みます。
 
-## Workflow
+## 手順概要
 
-- Hard rules
+- 必ず守るルール
 - 使用した基準
 - 指摘
 - 確認できなかった点・前提
 - 検証方法
 
-Keep the instructions in the source skill as the authority; this page is a user-facing summary.
+詳細な手順は元のスキルを正とし、このページでは利用者向けに概要を説明します。

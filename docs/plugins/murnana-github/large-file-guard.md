@@ -1,15 +1,15 @@
-# large-file-guard
+# 大容量ファイルの確認
 
-Explain and configure the bundled Codex hook that warns about large GitHub files and blocks files GitHub rejects.
+同梱のCodexフックについて説明し、設定を支援します。このフックはGitHub上で大きなファイルに警告し、GitHubが受け付けないファイルをブロックします。
 
-Use this skill by describing the task in the conversation and providing any target paths, scope, or preferences that are not already clear. Codex loads the workflow from [`SKILL.md`](../../../plugins/murnana-github/skills/large-file-guard/SKILL.md).
+会話で依頼内容を伝え、まだ明確でない場合は対象パス、範囲、希望も指定してください。Codexは[`SKILL.md`](../../../plugins/murnana-github/skills/large-file-guard/SKILL.md)から手順を読み込みます。
 
-## Workflow
+## 手順概要
 
-- When asked to set up or troubleshoot
+- 設定やトラブル対応を依頼された場合
 
-## Supporting files
+## 関連資料
 
 - [`references/github-limits.md`](../../../plugins/murnana-github/skills/large-file-guard/references/github-limits.md)
 
-Keep the instructions in the source skill as the authority; this page is a user-facing summary.
+詳細な手順は元のスキルを正とし、このページでは利用者向けに概要を説明します。

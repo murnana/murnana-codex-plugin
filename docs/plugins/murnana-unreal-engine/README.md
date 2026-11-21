@@ -1,6 +1,6 @@
 # murnana-unreal-engine
 
-Unreal Engine knowledges
+Unreal Engineに関する情報を提供するツールです。
 
 ## インストール
 
@@ -10,7 +10,7 @@ Unreal Engine knowledges
 
 | スキル | 概要 | 詳細 |
 |---|---|---|
-| `ue5-docs` | Answer Unreal Engine 5 questions (features, C++ API, Blueprint, errors, settings) from Epic's official documentation via web search. Use before answering any UE5 question, even if the user doesn't ask for docs. | [ue5-docs.md](ue5-docs.md) |
+| `ue5-docs` | Epicの公式ドキュメントをウェブ検索し、Unreal Engine 5の機能、C++ API、Blueprint、エラー、設定に関する質問に回答します。ユーザーからドキュメントの指定がなくても、UE5に関する質問への回答前に使います。 | [ue5-docs.md](ue5-docs.md) |
 
 ## 構成
 

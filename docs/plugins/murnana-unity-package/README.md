@@ -1,6 +1,6 @@
 # murnana-unity-package
 
-Helpers for maintaining Unity Package Manager (UPM) packages (CHANGELOG, etc.)
+Unity Package Manager（UPM）パッケージの管理（CHANGELOGなど）を支援するツールです。
 
 ## インストール
 
@@ -10,7 +10,7 @@ Helpers for maintaining Unity Package Manager (UPM) packages (CHANGELOG, etc.)
 
 | スキル | 概要 | 詳細 |
 |---|---|---|
-| `changelog-write` | Write or update the CHANGELOG.md of a Unity Package Manager (UPM) package (a folder whose package.json has a reverse-domain name such as com.company.pkg), or cut its release and bump the version in package.json. Use for UPM package changelogs, release notes and releases. Not for npm packages or Codex plugins, a Unity project's bundleVersion, or Packages/manifest.json. | [changelog-write.md](changelog-write.md) |
+| `changelog-write` | Unity Package Manager（UPM）パッケージ（`package.json`に`com.company.pkg`のような逆ドメイン形式の名前を持つフォルダー）の`CHANGELOG.md`を作成・更新します。または、リリースを準備して`package.json`のバージョンを更新します。UPMパッケージの変更履歴、リリースノート、リリースに使います。npmパッケージ、Codexプラグイン、Unityプロジェクトの`bundleVersion`、`Packages/manifest.json`は対象外です。 | [changelog-write.md](changelog-write.md) |
 
 ## 構成
 

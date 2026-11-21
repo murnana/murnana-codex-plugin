@@ -1,6 +1,6 @@
 # murnana-cpp
 
-C++開発用ツールキット(コードコメントとDoxygenドキュメントコメントを書く・見直すスキル、コードレビューとテストケースを書くスキルとサブエージェント)
+C++開発用ツールキット（コードコメントとDoxygenドキュメントコメントを書く・見直すスキル、コードレビューとテストケースを作成するスキル、サブエージェント）
 
 ## インストール
 
@@ -10,11 +10,11 @@ C++開発用ツールキット(コードコメントとDoxygenドキュメント
 
 | スキル | 概要 | 詳細 |
 |---|---|---|
-| `code-reviewer` | Run the review workflow for the current language using the code-reviewer entry point. | [code-reviewer.md](code-reviewer.md) |
-| `comment` | Write, review or clean up C++ code comments (Doxygen doc comments for the API, Why-not comments in implementations). Not for commit messages or prose docs. | [comment.md](comment.md) |
-| `review` | Review C++ code, including naming-only checks and pasted snippets, for bugs, memory and resource leaks, project-rule violations and names (judged by the project's rule, else the language developer's convention), reporting without editing. Not for writing comments or commit messages. | [review.md](review.md) |
-| `test-case` | Write, add or review C++ unit tests (GoogleTest, Catch2, doctest), one behavior per test, each seen failing once. Not for running an existing suite, fixing production code, or CI setup. | [test-case.md](test-case.md) |
-| `test-case-writer` | Run the test-case workflow for the current language using the test-case-writer entry point. | [test-case-writer.md](test-case-writer.md) |
+| `code-reviewer` | この言語向けのコードレビュー手順を実行します。 | [code-reviewer.md](code-reviewer.md) |
+| `comment` | C++のコードコメントを作成・レビュー・整理します。APIにはDoxygenを使い、実装には理由を説明するコメントを追加します。コミットメッセージや一般文書は対象外です。 | [comment.md](comment.md) |
+| `review` | C++コードをレビューし、命名だけの確認や貼り付けられたコード片にも対応します。バグ、メモリやリソースのリーク、プロジェクト規則への違反、命名（プロジェクト規則があればそれに従い、なければ言語の慣習に照らす）を調べ、コードは変更せずに報告します。コメントやコミットメッセージの作成は対象外です。 | [review.md](review.md) |
+| `test-case` | C++の単体テスト（GoogleTest、Catch2、doctest）を作成・追加・レビューします。1つのテストで1つの振る舞いを確認し、各テストが一度は失敗することを確かめます。既存テスト一式の実行、製品コードの修正、CIの設定は対象外です。 | [test-case.md](test-case.md) |
+| `test-case-writer` | この言語向けのテストケース作成手順を実行します。 | [test-case-writer.md](test-case-writer.md) |
 
 ## 構成
 

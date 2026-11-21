@@ -1,16 +1,16 @@
-# gitignore
+# `.gitignore`の管理
 
-Create or update a .gitignore from the templates in murnana/gitignore, keeping each template in a marked block that can be refreshed later.
+murnana/gitignoreのテンプレートを使って`.gitignore`を作成・更新します。後から更新できるよう、各テンプレートを管理用マーカーで囲みます。
 
-Use this skill by describing the task in the conversation and providing any target paths, scope, or preferences that are not already clear. Codex loads the workflow from [`SKILL.md`](../../../plugins/murnana-git/skills/gitignore/SKILL.md).
+会話で依頼内容を伝え、まだ明確でない場合は対象パス、範囲、希望も指定してください。Codexは[`SKILL.md`](../../../plugins/murnana-git/skills/gitignore/SKILL.md)から手順を読み込みます。
 
-## Workflow
+## 手順概要
 
-- Before editing
+- 編集前の確認
 
-## Supporting files
+## 関連資料
 
 - [`references/managed-blocks.md`](../../../plugins/murnana-git/skills/gitignore/references/managed-blocks.md)
 - [`references/templates.md`](../../../plugins/murnana-git/skills/gitignore/references/templates.md)
 
-Keep the instructions in the source skill as the authority; this page is a user-facing summary.
+詳細な手順は元のスキルを正とし、このページでは利用者向けに概要を説明します。

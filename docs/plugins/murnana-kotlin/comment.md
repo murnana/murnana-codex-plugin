@@ -1,19 +1,19 @@
-# comment
+# コードコメント
 
-Write, review or clean up Kotlin code comments (KDoc for the API, Why-not comments in implementations). Not for commit messages or prose docs.
+Kotlinのコードコメントを作成・レビュー・整理します。APIにはKDocを使い、実装には理由を説明するコメントを追加します。コミットメッセージや一般文書は対象外です。
 
-Use this skill by describing the task in the conversation and providing any target paths, scope, or preferences that are not already clear. Codex loads the workflow from [`SKILL.md`](../../../plugins/murnana-kotlin/skills/comment/SKILL.md).
+会話で依頼内容を伝え、まだ明確でない場合は対象パス、範囲、希望も指定してください。Codexは[`SKILL.md`](../../../plugins/murnana-kotlin/skills/comment/SKILL.md)から手順を読み込みます。
 
-## Workflow
+## 手順概要
 
-- Hard rules
+- 必ず守るルール
 - 変更したコメント
 - 提案(未適用)
-- コミットメッセージ案(Why)
+- コミットメッセージ案（理由）
 - 確認できなかった点(質問)
 - 検証結果
 
-## Supporting files
+## 関連資料
 
 - [`references/comment-roles.md`](../../../plugins/murnana-kotlin/skills/comment/references/comment-roles.md)
 - [`references/field-notes.md`](../../../plugins/murnana-kotlin/skills/comment/references/field-notes.md)
@@ -21,4 +21,4 @@ Use this skill by describing the task in the conversation and providing any targ
 - [`references/lsp.md`](../../../plugins/murnana-kotlin/skills/comment/references/lsp.md)
 - [`scripts/kt_comments.py`](../../../plugins/murnana-kotlin/skills/comment/scripts/kt_comments.py)
 
-Keep the instructions in the source skill as the authority; this page is a user-facing summary.
+詳細な手順は元のスキルを正とし、このページでは利用者向けに概要を説明します。
