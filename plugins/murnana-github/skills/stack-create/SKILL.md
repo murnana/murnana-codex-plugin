@@ -9,7 +9,7 @@ Turn a change into a GitHub stack — an ordered chain of small PRs where each P
 
 ## Current state
 
-Run these first, each line as its own Bash call, exactly as written. Send the first four together in one message, then run the last one on its own (it exits 2 when the current branch is not in a stack, which is expected here):
+Run these first, each line as its own shell command, exactly as written. Send the first four together in one message, then run the last one on its own (it exits 2 when the current branch is not in a stack, which is expected here):
 
 ```bash
 gh auth status 2>&1 || true
@@ -19,7 +19,7 @@ git remote -v
 gh stack view --json
 ```
 
-Treat `$ARGUMENTS` (if any) as a hint about what to stack, or as existing branch names listed bottom to top. It doesn't skip any step below.
+Treat the user's request (if any) as a hint about what to stack, or as existing branch names listed bottom to top. It doesn't skip any step below.
 
 ## Non-interactive rules (read first)
 
@@ -50,20 +50,20 @@ Copy this checklist into your response and tick it off:
 
 ## Asking the user
 
-- Every question to the user goes through the `AskUserQuestion` tool, never as a plain-text question at the end of a reply. This includes every "wait for approval" and every "ask how to proceed": show the plan or the failure in the reply, then call `AskUserQuestion` with options such as 「この内容で進める」 and 「修正する」. The dialog can hide the reply, so say in the question itself, in one line, what is being approved.
-- Ask as few times as possible. Don't ask what `$ARGUMENTS`, the conversation, the files or command output already answer. Where a step gives a default, use it and state it in the plan instead of asking.
-- Collect the open questions and send them in one call (up to 4 questions per call). A question that can wait goes into the approval call, not a call of its own.
-- If `AskUserQuestion` is unavailable (a non-interactive run), don't guess: stop before changing anything and list the questions in the reply.
+- Ask the user directly in the conversation when a decision is needed. For approvals, state exactly what will happen and wait for the user before taking dependent actions.
+- Ask as few times as possible. Don't ask what the user's request, the conversation, the files or command output already answer. Where a step gives a default, use it and state it instead of asking.
+- Group related open questions into one concise message. Include a question with the approval request when it can wait.
+- If the run is non-interactive, do not guess; report unresolved questions and stop before dependent actions.
 
 ## Step 1: Confirm `gh` and `gh-stack` are usable
 
-- `gh auth status` failed → stop and ask, following `${PLUGIN_ROOT}/skills/pr-create/references/gh-fallback-mcp.md`. Note that the MCP fallback cannot create stacks; it only helps for plain PRs.
-- No `stack` line in `gh extension list` → ask (`AskUserQuestion`) before running `gh extension install github/gh-stack`. Never install silently. Requires Git 2.36+.
+- `gh auth status` failed → stop and ask, following `../pr-create/references/gh-fallback-mcp.md`. Note that the MCP fallback cannot create stacks; it only helps for plain PRs.
+- No `stack` line in `gh extension list` → ask the user before running `gh extension install github/gh-stack`. Never install silently. Requires Git 2.36+.
 - More than one remote in `git remote -v` and `git config --get remote.pushDefault` empty → pass `--remote <name>` to every `init`/`submit`/`link` call (ask which remote if unclear).
 
 ## Step 2: Discover project rules
 
-Read `${PLUGIN_ROOT}/skills/pr-create/references/project-rules.md` and apply it: project conventions decide the trunk (`--base`), branch naming, commit message format and required checks. Glob for a candidate file before reading it.
+Read `../pr-create/references/project-rules.md` and apply it: project conventions decide the trunk (`--base`), branch naming, commit message format and required checks. Locate candidate files before reading them.
 
 ## Step 3: Pick the input pattern
 
@@ -103,7 +103,7 @@ git commit -m "<message>"
 
 ## Step 6: Run pre-PR checks
 
-Same rules as pr-create Step 3: discover the project's lint/test/build, run the relevant ones (each is an ordinary permission-prompted Bash call), and if one fails **stop** before pushing. Every layer is checked by CI against the stack base, so a broken lower layer blocks every layer above it from merging. Run checks on the top branch at minimum; when a lower layer could plausibly break on its own, check it out (`gh stack down`/`bottom`) and run them there too.
+Same rules as pr-create Step 3: discover the project's lint/test/build, run the relevant ones (each uses the normal Codex shell and approval flow), and if one fails **stop** before pushing. Every layer is checked by CI against the stack base, so a broken lower layer blocks every layer above it from merging. Run checks on the top branch at minimum; when a lower layer could plausibly break on its own, check it out (`gh stack down`/`bottom`) and run them there too.
 
 ## Step 7: Submit
 
@@ -137,4 +137,4 @@ gh stack submit --auto [--remote <name>]
 - `init` / `add` / `submit` / `link` / `view --json` flags, JSON fields, exit codes:
   [references/command-reference.md](references/command-reference.md)
 - Project rules, PR template discovery, `gh` fallback (shared with pr-create):
-  `${PLUGIN_ROOT}/skills/pr-create/references/`
+  `../pr-create/references/`

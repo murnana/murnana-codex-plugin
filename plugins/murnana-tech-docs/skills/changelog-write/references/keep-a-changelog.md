@@ -42,7 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Pin the Keep a Changelog link to the version you follow.
 - The second link names the versioning scheme. Replace it if the project uses CalVer, a plain number, or dates.
-- Translate the preamble when the changelog isn't in English. Keep both link URLs unchanged. A Japanese example from murnana-claude-code-plugin:
+- Translate the preamble when the changelog isn't in English. Keep both link URLs unchanged.:
 
   ```markdown
   # 変更履歴

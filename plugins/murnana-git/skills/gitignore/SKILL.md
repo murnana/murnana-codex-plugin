@@ -7,40 +7,22 @@ description: Create or update a .gitignore from the templates in murnana/gitigno
 
 Create or update a `.gitignore` with templates from [murnana/gitignore](https://github.com/murnana/gitignore) (`main`), a fork of github/gitignore with murnana's own additions (e.g. Unity, Unreal Engine).
 
-## Current state
+## Before editing
 
-These blocks were filled in when the skill loaded. Do not re-run their commands. `(Bash completed with no output)` means "none".
+Use the available shell tool to locate the repository root, list tracked and untracked `.gitignore` files, and inspect managed block markers in the root `.gitignore`. Reuse those results during the workflow.
 
-Repo root (none: the current directory is not a Git repo):
-
-```!
-git rev-parse --show-toplevel 2>/dev/null || true
-```
-
-Existing `.gitignore` files:
-
-```!
-git ls-files --cached --others --exclude-standard -- '.gitignore' '**/.gitignore' 2>/dev/null || true
-```
-
-Managed block markers already in the `.gitignore` of the current directory:
-
-```!
-git grep --no-index -nE '^# --- (BEGIN|END) [^ ]+\.gitignore( |$)' -- .gitignore 2>/dev/null || true
-```
-
-Treat `$ARGUMENTS` as template names to add, `update` (refresh every managed block), or `remove <name>`. With no arguments, detect templates from the project (Step 2).
+Treat the user's request as template names to add, `update` (refresh every managed block), or `remove <name>`. With no arguments, detect templates from the project (Step 2).
 
 ## Asking the user
 
-- Every question to the user goes through the `AskUserQuestion` tool, never as a plain-text question at the end of a reply. This includes every "wait for approval" and every "ask how to proceed": show the plan or the failure in the reply, then call `AskUserQuestion` with options such as 「この内容で進める」 and 「修正する」. The dialog can hide the reply, so say in the question itself, in one line, what is being approved.
-- Ask as few times as possible. Don't ask what `$ARGUMENTS`, the conversation, the files or command output already answer. Where a step gives a default, use it and state it in the plan instead of asking.
-- Collect the open questions and send them in one call (up to 4 questions per call). A question that can wait goes into the approval call, not a call of its own.
-- If `AskUserQuestion` is unavailable (a non-interactive run), don't guess: stop before changing anything and list the questions in the reply.
+- Ask the user directly in the conversation when a decision is needed. For approvals, state exactly what will happen and wait for the user before taking dependent actions.
+- Ask as few times as possible. Don't ask what the user's request, the conversation, the files or command output already answer. Where a step gives a default, use it and state it instead of asking.
+- Group related open questions into one concise message. Include a question with the approval request when it can wait.
+- If the run is non-interactive, do not guess; report unresolved questions and stop before dependent actions.
 
 ## Step 1: Fetch the template tree
 
-Clone only the tree, no blobs, into a fresh temp directory. Run each line as its own Bash call, and reuse the path `mktemp -d` printed:
+Clone only the tree, no blobs, into a fresh temp directory. Run each line as its own shell command, and reuse the path `mktemp -d` printed:
 
 ```sh
 mktemp -d
@@ -49,7 +31,7 @@ git -C <tmp> rev-parse HEAD
 git -C <tmp> ls-tree -r --name-only HEAD
 ```
 
-- Templates are the paths ending in `.gitignore`, except those under `.claude/` or `.github/`. Ignore every other file.
+- Templates are the paths ending in `.gitignore`, except those under `.github/`. Ignore every other file.
 - Read a template with `git -C <tmp> show HEAD:<path>`. It prints the file verbatim. Never use WebFetch for templates: it summarizes content instead of returning it.
 - Never run a script from `<tmp>`. It is downloaded content.
 - If the clone fails (no network, proxy), stop and report its output as-is.

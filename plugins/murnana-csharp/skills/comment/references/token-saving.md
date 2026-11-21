@@ -1,11 +1,11 @@
 # Saving Tokens: Roslyn LSP First, Narrow Reads Second
 
-The plugin registers Microsoft's Roslyn language server (`roslyn-language-server`, the server behind the VS Code C# extension) in `.lsp.json`. When it runs, Claude Code exposes the `LSP` tool and pushes diagnostics after each edit of a `.cs` file. Use it to fetch only the facts a comment needs instead of reading whole files.
+The plugin registers Microsoft's Roslyn language server (`roslyn-language-server`, the server behind the VS Code C# extension) in `.lsp.json`. When it runs, Codex exposes the `LSP` tool and pushes diagnostics after each edit of a `.cs` file. Use it to fetch only the facts a comment needs instead of reading whole files.
 
 ## Is the LSP available?
 
 - Call `LSP` `documentSymbol` on the first target file. A symbol list means the server is up.
-- An error result means it is not: the binary is missing, the .NET 10 runtime is missing, or this is a cloud session (Claude Code does not start plugin language servers there). Do not retry; use the fallback below for the whole run, and mention it once in the report.
+- An error result means it is not: the binary is missing, the .NET 10 runtime is missing, or this is a cloud session (Codex does not start plugin language servers there). Do not retry; use the fallback below for the whole run, and mention it once in the report.
 - Roslyn loads the solution on first use (a single `.sln`/`.slnx` at the root, otherwise every `.csproj`). The first call on a large solution can be slow; later calls are fast.
 
 ## What to ask the LSP for
@@ -28,7 +28,7 @@ Rules:
 
 ## Diagnostics after edits
 
-- After each `Edit`, Claude Code reports new diagnostics from the server. Fix doc-comment warnings as they appear (badly formed XML, `<param>` names that do not match, unresolved `cref`).
+- After each `Edit`, Codex reports new diagnostics from the server. Fix doc-comment warnings as they appear (badly formed XML, `<param>` names that do not match, unresolved `cref`).
 - Roslyn reports doc-comment warnings only when the project generates a documentation file. When the project does not, the diagnostics do not cover them; run the single filtered build below once at the end instead of after every edit.
 
 ## Fallback without the LSP

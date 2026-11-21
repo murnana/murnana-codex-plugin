@@ -15,7 +15,7 @@ PEP 257 doesn't fix how arguments, return values and exceptions are laid out. Pr
 
 Check in this order and stop at the first that decides it:
 
-1. Project instructions (`CLAUDE.md`, `.claude/rules/`, `CONTRIBUTING.md`, a style guide).
+1. Project instructions (`AGENTS.md`, `CONTRIBUTING.md`, a style guide).
 2. Ruff: `convention` under `[tool.ruff.lint.pydocstyle]` in `pyproject.toml`, or `[lint.pydocstyle]` in `ruff.toml` / `.ruff.toml`.
 3. pydocstyle: `convention` under `[tool.pydocstyle]` in `pyproject.toml`, or `[pydocstyle]` in `setup.cfg`, `tox.ini` or `.pydocstyle`.
 4. Sphinx: `napoleon_google_docstring` / `napoleon_numpy_docstring` in `docs/conf.py` (or `doc/conf.py`), or `numpydoc` in its `extensions`.

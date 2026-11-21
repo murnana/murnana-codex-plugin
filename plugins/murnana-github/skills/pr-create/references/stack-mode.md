@@ -35,7 +35,7 @@ Don't run `git push`. `gh stack submit` pushes every branch in the stack with th
 
 ## S4: Messages (Step 5)
 
-Draft a title and body for **each target**, bottom to top, following `${CLAUDE_PLUGIN_ROOT}/skills/stack-pr-message/references/stack-message.md`:
+Draft a title and body for **each target**, bottom to top, following `the plugin root/skills/stack-pr-message/references/stack-message.md`:
 
 - Template / project rules / fallback format are discovered exactly as in Step 5 and apply to every layer.
 - Each body describes only its own layer's diff (`git diff --stat <base>..<branch>`, then the full diff only if needed; `<base>` is the SHA from the JSON), plus the stack section from `stack-message.md` unless project rules forbid extra sections.

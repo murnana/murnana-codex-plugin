@@ -21,7 +21,7 @@ Propose plain PRs (`/murnana-github:pr-create`) instead when:
 
 ## Branch naming
 
-- Follow the project's convention if one exists (CONTRIBUTING.md, CLAUDE.md).
+- Follow the project's convention if one exists (`AGENTS.md`, `CONTRIBUTING.md`).
 - Otherwise use a shared prefix plus a per-layer slug so the stack is recognizable in branch lists, e.g. `feat/login-model`, `feat/login-api`, `feat/login-ui`.
 - Always name branches explicitly; don't let `gh stack add -m` generate date-slug names.
 

@@ -20,33 +20,35 @@ Follow these in every step. When a step seems to conflict with one, the rule win
 2. **Never delete** license or copyright headers, `// MARK:` lines, `// swiftlint:` directives, `#warning`/`#error`, the reason next to `@available(*, deprecated…)` or `@unchecked Sendable`/`nonisolated(unsafe)`, or an existing `TODO`/`FIXME`. You may reword them; a vague TODO goes to the user as a question.
 3. **Never invent a reason.** Every Why or Why not you write needs evidence: a commit you read (`git show`), an issue reference already in the code, or the user's answer. Carry issue numbers (`#42`) from the evidence into the comment. No hedged reasons ("probably", "may be because") and no "confirm this" placeholders in the code.
 4. **Document only what the code shows.** `- Throws:` only for errors you can trace to a `throw` in the body or a callee you read (or hovered). `nil` cases in `- Returns:` only for `return nil` paths you can see. Write no units, limits, complexity or thread-safety claims you cannot point to in the declaration itself or its doc; a unit seen only in some other function's output is a question, not a fact.
-5. **If you cannot ask** (no `AskUserQuestion` tool, or a non-interactive run), don't stop and don't guess: leave that spot as it is and list the question in the report.
+5. **If you cannot ask** (or a non-interactive run), don't stop and don't guess: leave that spot as it is and list the question in the report.
 
 ## Working efficiently
 
-- Use Bash only for the `swift_comments.py`, `swift package generate-documentation` and `git` commands written here, exactly as written, one command per call: no shell variables, `;`, `&&`, pipes or `cd`. Other forms don't match the pre-approved tools and trigger a permission prompt. List files with Glob, search with Grep, read with Read; never `ls`, `cat`, `grep` or `find` in Bash.
+- Use the shell for repository and project commands. Keep commands narrow, read-only when possible, and within the scope of the user's request. Use the available file and search capabilities to inspect source files.
 - Send independent calls together in one message (all of Step 2's commands; Step 5's checks 1 and 2).
 - Read each target file once. After an `Edit`, don't Read the file again to confirm; the tool reports failures.
 - Code pasted into the conversation instead of a file: skip the snapshot and the script commands, apply every other step to the pasted code, and return the result in the reply.
 
+The hook environment variable `PLUGIN_ROOT` is not a skill path. Set `skill_dir` to the directory containing this loaded `SKILL.md`, and use `$skill_dir/scripts/...` to run bundled scripts.
+
 ## Step 1: Fix the scope and take a snapshot
 
-1. Target = `$ARGUMENTS` (a file, directory or declaration name). If empty, use the `.swift` files from `git status --short`. If that is empty too, ask.
-2. Resolve the target to a list of `.swift` files. Skip generated code (`*.generated.swift`, files under `.build/`, `DerivedData/`, or with a "generated" header). For a declaration name, find its file with LSP `workspaceSymbol` if available, else Grep.
+1. Target = the user's request (a file, directory or declaration name). If empty, use the `.swift` files from `git status --short`. If that is empty too, ask.
+2. Resolve the target to a list of `.swift` files. Skip generated code (`*.generated.swift`, files under `.build/`, `DerivedData/`, or with a "generated" header). For a declaration name, find its file with LSP `workspaceSymbol` if available, otherwise use text search.
 3. Snapshot the files before any edit, and remember the printed directory:
 
    ```
-   python3 ${PLUGIN_ROOT}/skills/comment/scripts/swift_comments.py snapshot <files...>
+   python3 "$skill_dir/scripts/swift_comments.py" snapshot <files...>
    ```
 
 ## Step 2: Inventory
 
 Collect, without reading more than needed:
 
-- **Existing comments and undocumented API**: `python3 ${PLUGIN_ROOT}/skills/comment/scripts/swift_comments.py list <files...>`. It tags each comment `DOC`, `MARK`, `TODO`, `FIXME`, `LINE` or `BLOCK`, then prints `UNDOCUMENTED` for each `public`/`open` declaration without a doc comment. Add `--internal` when the package documents internal API too (most existing internal declarations already have `///`) or the user asks.
-- **Existing doc-comment problems**: `python3 ${PLUGIN_ROOT}/skills/comment/scripts/swift_comments.py lint <files...>`.
+- **Existing comments and undocumented API**: `python3 "$skill_dir/scripts/swift_comments.py" list <files...>`. It tags each comment `DOC`, `MARK`, `TODO`, `FIXME`, `LINE` or `BLOCK`, then prints `UNDOCUMENTED` for each `public`/`open` declaration without a doc comment. Add `--internal` when the package documents internal API too (most existing internal declarations already have `///`) or the user asks.
+- **Existing doc-comment problems**: `python3 "$skill_dir/scripts/swift_comments.py" lint <files...>`.
 - **History of odd code**: for each `LINE`/`BLOCK` comment, and each spot that looks deliberate but strange, run `git log -L <start>,<end>:<file> --format='%h %s%n%b' -n 3` and read the commit bodies. This is where Why and Why not usually are.
-- **Callers and tests**, only for declarations whose contract is unclear from the body: LSP as in [references/lsp.md](references/lsp.md), else Grep for the name in `Tests/` and the sources. Read two or three call sites, not all.
+- **Callers and tests**, only for declarations whose contract is unclear from the body: LSP as in [references/lsp.md](references/lsp.md), otherwise use text search for the name in `Tests/` and the sources. Read two or three call sites, not all.
 
 Then Read each target file once, in full.
 
@@ -71,7 +73,7 @@ Decide each line with this table:
 | **API doc** (an `UNDOCUMENTED` line, or a `DOC` comment with lint errors) | Write or fix the doc comment in Step 4. |
 | Commented-out code, change history, author/date notes | Delete; version control keeps them. Commented-out code with a reason for keeping it → ask. |
 
-Batch every question for the user into one `AskUserQuestion` call (up to 4 questions; one per spot; offer 「理由はない / 分からない」 as an option). Apply the answers before Step 4.
+Batch related questions into one concise message (offer 「理由はない / 分からない」 as an option). Apply the answers before Step 4.
 
 ## Step 4: Edit
 
@@ -96,15 +98,15 @@ Batch every question for the user into one `AskUserQuestion` call (up to 4 quest
 - Add `- Returns:` only for a non-`Void` return (not for `init`). Add `- Throws:` for every `throws`/`rethrows` declaration; for `rethrows`, say it rethrows the closure's error.
 - Properties, enum cases, types and protocols get a summary (plus discussion when useful) and no `- Parameters:` / `- Returns:` items.
 - Overrides and protocol witnesses whose behavior matches the parent need no doc comment: DocC inherits it.
-- Refer to other documented symbols in the discussion with ` ``Type/member`` ` symbol links; confirm the target exists (LSP `workspaceSymbol` or Grep).
+- Refer to other documented symbols in the discussion with ` ``Type/member`` ` symbol links; confirm the target exists (LSP `workspaceSymbol` or text search).
 - Place the doc comment directly above the declaration, above its attributes (`@discardableResult`, `@MainActor`, `@available`).
 
 ## Step 5: Verify
 
 Run each check, fix what your edits caused, and re-run until clean, at most 3 rounds:
 
-1. `python3 ${PLUGIN_ROOT}/skills/comment/scripts/swift_comments.py check --base <snapshot dir> <files...>`: every file must print `OK`. A `CODE` line means you changed code or a string literal: undo that change. A `DIRECTIVE` or `LICENSE` line means you broke rule 2: restore that comment exactly.
-2. `python3 ${PLUGIN_ROOT}/skills/comment/scripts/swift_comments.py lint <files...>`: no `ERROR` lines in declarations you touched. Fix `WARN` lines you caused; leave others for the report.
+1. `python3 "$skill_dir/scripts/swift_comments.py" check --base <snapshot dir> <files...>`: every file must print `OK`. A `CODE` line means you changed code or a string literal: undo that change. A `DIRECTIVE` or `LICENSE` line means you broke rule 2: restore that comment exactly.
+2. `python3 "$skill_dir/scripts/swift_comments.py" lint <files...>`: no `ERROR` lines in declarations you touched. Fix `WARN` lines you caused; leave others for the report.
 3. Re-run `list` and confirm every `UNDOCUMENTED` line in scope is gone, or listed in the report with the reason it was left.
 4. Only if `Package.swift` lists the `swift-docc-plugin` dependency (Read `Package.swift`; do not run a Bash `grep` or `ls`): `swift package generate-documentation --target <target>`. No new DocC warnings in the target files. Otherwise say this check was skipped and why.
 

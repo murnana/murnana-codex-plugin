@@ -8,7 +8,7 @@ A release changes two files together: the package's `CHANGELOG.md` and the `vers
 
 Use the first source that applies:
 
-1. **Project rule.** A version policy in `CLAUDE.md`, `.claude/rules/`, `CONTRIBUTING.md` and so on (see [project-rules.md](project-rules.md)), or a version the user named.
+1. **Project rule.** A version policy in `AGENTS.md`, `CONTRIBUTING.md` and so on (see [project-rules.md](project-rules.md)), or a version the user named.
 2. **The existing scheme.** Continue the pattern of past headings and of `package.json`, including pre-release suffixes (`-exp.N`, `-pre.N`) if the package uses them.
 3. **Unity's SemVer rules**, deciding from the entries under `[Unreleased]` and the diff. Use the table in [unity-package.md](unity-package.md) ("Version rules"). In short:
 

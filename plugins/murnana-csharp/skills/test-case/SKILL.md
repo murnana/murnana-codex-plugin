@@ -23,18 +23,18 @@ Follow these in every step. When a step seems to conflict with one, the rule win
 5. **Never bend a test to get green.** Do not delete an assertion, loosen an expected value, add a skip/ignore marker, a retry or a sleep, or change the expected value to what the code returns. A test that states the specification and fails against existing code is a finding: handle it by Step 4's "the code looks wrong" branch.
 6. **Change test code only**, unless the user asked you to implement or fix the behavior (Mode A with implementation). Test code means test files, test fixtures and helpers, and the one build entry that registers a new test file. Changes to production code that would make it testable are proposals for the report.
 7. **No logic in tests.** No `if`, loops or `try/catch` that decide what is asserted, and no computed expected values. Several inputs for one behavior become a parameterized test. Each test builds its own data, leaves nothing behind, and passes when run alone or in any order. No real clock, randomness, network, or files outside a temporary directory, and no sleeping.
-8. **If you cannot ask** (no `AskUserQuestion` tool, a non-interactive run, or the user said they are away), don't stop and don't guess silently: take the default the step names, mark the item `assumed` in the test list, and list it in the report.
+8. **If you cannot ask** (a non-interactive run, or the user said they are away), don't stop and don't guess silently: take the default the step names, mark the item `assumed` in the test list, and list it in the report.
 
 ## Working efficiently
 
-- Use Bash only for the test commands in "C# specifics" and the `git` commands written here, exactly as written, one command per call: no shell variables, `;`, `&&`, pipes or `cd`. Other forms don't match the pre-approved tools and trigger a permission prompt. List files with Glob, search with Grep, read with Read.
+- Use the shell for repository and project commands. Keep commands narrow, read-only when possible, and within the scope of the user's request. Use the available file and search capabilities to inspect source files.
 - Do not install a framework, plugin or dependency, and do not create a test project. If something needed is missing, or a test command is denied, write the tests anyway, say they were not run, and name what is missing.
 - Never report a test as passing, or as seen failing, unless you ran it and read the output. "0 tests run" is not a pass.
 - Code pasted into the conversation instead of a file: skip the commands, apply every other step to the pasted code, reply with the full test file, and write 「未実行」 under 実行結果.
 
 ## Step 1: Fix the scope and the mode
 
-1. Target = `$ARGUMENTS` (a file, class, function, or a behavior in words). If empty, take it from the conversation. If there is none, ask.
+1. Target = the user's request (a file, class, function, or a behavior in words). If empty, take it from the conversation. If there is none, ask.
 2. Choose the mode. Take the **first** row that matches, and say which mode you chose in your reply:
 
    | Mode | When | What you may change |
@@ -43,7 +43,7 @@ Follow these in every step. When a step seems to conflict with one, the rule win
    | **C. Characterization** | The code exists, no specification can be found, and the user wants to pin the current behavior before changing it (refactoring, migration, legacy code). | Tests only. |
    | **B. Test-after** | The code exists and its specification can be found. This is the default when unsure. | Tests only. |
 
-3. Find the framework and conventions with the detection steps in "C# specifics". Project instructions (`CLAUDE.md`, `.claude/rules/`, `CONTRIBUTING.md`) override this skill.
+3. Find the framework and conventions with the detection steps in "C# specifics". Project instructions (`AGENTS.md`, `CONTRIBUTING.md`) override this skill.
 4. Read the one or two existing test files closest to the target, and imitate them: file location, naming, assertion style, fixtures, the language of test names.
 5. Run the existing tests for the target area once ("Run the file" command) and record the result as the baseline.
    - Passes → continue.
@@ -52,7 +52,7 @@ Follow these in every step. When a step seems to conflict with one, the rule win
 
 ## Step 2: Understand the contract
 
-1. Read the target once, its doc comments, and two or three call sites (Grep for the name). Do not read every caller.
+1. Read the target once, its doc comments, and two or three call sites (search for the name). Do not read every caller.
 2. Write down, for each public entry point in scope: inputs and their valid ranges, outputs, errors, side effects, and state it keeps.
 3. List the dependencies a test cannot control: current time, randomness, network, database, filesystem, environment variables, global or static state, threads.
 4. For each such dependency, decide in this order:
@@ -74,7 +74,7 @@ Test list: <target> (Mode <A/B/C>)
 3. Leave off: private functions, trivial accessors, behavior of the language, the framework or a library, and anything the type system already guarantees.
 4. Mark a line `[x] existing: <test name>` when an existing test already states it. Do not write it again.
 5. Order: the simplest normal case first, then boundaries, then errors, then state and combinations.
-6. A line whose expected result has no source gets `?`. Batch all `?` lines into one `AskUserQuestion` call (up to 4 questions; show the input and the candidate results as options, and include 「現在の動作を仕様とする」 when the code exists). If there are more than 4, ask the 4 that change the most tests and treat the rest by rule 8, whose default is: leave the line untested and report it.
+6. A line whose expected result has no source gets `?`. Batch all `?` lines into one concise message to the user (show the input and candidate results, and include 「現在の動作を仕様とする」 when the code exists). If there are more than 4, ask the 4 that change the most tests and treat the rest by rule 8, whose default is: leave the line untested and report it.
 7. In Mode C the source of every line is `current behavior`. Say so once above the list.
 
 The list is a working document: when writing a test shows a new case, add a line instead of handling it at once.
@@ -141,7 +141,7 @@ Do not commit unless the user asks.
 
 ### Detect the framework
 
-1. Glob `**/*.csproj` and `**/*.asmdef`; read the test project's `PackageReference` items; Grep the existing tests for `[Fact]`, `[Test]`, `[TestMethod]`.
+1. Glob `**/*.csproj` and `**/*.asmdef`; read the test project's `PackageReference` items; search the existing tests for `[Fact]`, `[Test]`, `[TestMethod]`.
 2. `xunit` → **xUnit**. `NUnit` → **NUnit**. `MSTest.TestFramework` → **MSTest**. Use the assertion library the tests already use (FluentAssertions, Shouldly) and add none.
 3. A Unity project (`ProjectSettings/`, `*.asmdef` test assemblies) uses NUnit through the Unity Test Framework: write Edit Mode tests in the existing test assembly, and do not start Unity; report the tests as not run.
 4. No test project → do not create one. Reply with the test file for xUnit, say where it would go (`<Project>.Tests/`), and report it as not run.

@@ -6,7 +6,7 @@ Read this only when the user asked for a version or a release. Adding entries ne
 
 Use the first source that applies:
 
-1. **Project rule.** A version policy in `CLAUDE.md`, `.claude/rules/`, `CONTRIBUTING.md` and so on (see [project-rules.md](project-rules.md)), or a version the user named.
+1. **Project rule.** A version policy in `AGENTS.md`, `CONTRIBUTING.md` and so on (see [project-rules.md](project-rules.md)), or a version the user named.
 2. **The existing scheme.** If past headings use CalVer (`2026.10.0`), dates, or plain numbers, continue that pattern. The preamble's versioning link usually says which one.
 3. **Semantic Versioning 2.0.0** (https://semver.org/), deciding from the entries under `[Unreleased]`:
 
@@ -43,7 +43,7 @@ Match the format already at the bottom of the file. Typical patterns:
 
   Point `[unreleased]` at the new tag, and add the new version comparing it with the previous one. The tag usually doesn't exist yet. Use the name it will get, and remind the user to create it.
 
-- **Commit-based (repositories without tags, such as murnana-claude-code-plugin):** Point the new version's link at the release commit, and `[unreleased]` at a compare from that commit to `main`/`HEAD`. If the release commit doesn't exist yet, use the current `HEAD` short SHA (`git log -1 --format=%h`) and say that the link should be checked after committing.
+- **Commit-based (repositories without tags, for example):** Point the new version's link at the release commit, and `[unreleased]` at a compare from that commit to `main`/`HEAD`. If the release commit doesn't exist yet, use the current `HEAD` short SHA (`git log -1 --format=%h`) and say that the link should be checked after committing.
 
 - **No link references yet:** build them from `git remote get-url origin`. Convert SSH remotes (`git@github.com:owner/repo.git`) to `https://github.com/owner/repo`. The oldest version links to its tag (`/releases/tag/<tag>`). For non-GitHub hosts, use that host's compare URL format, or ask.
 

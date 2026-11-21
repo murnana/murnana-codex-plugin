@@ -1,6 +1,6 @@
 # Field notes
 
-Practical lessons for commenting Kotlin, written by Claude from experience. They are not from the cited sources; where they conflict with comment-roles.md or kdoc.md, those win.
+Practical lessons for commenting Kotlin, written by Codex from experience. They are not from the cited sources; where they conflict with comment-roles.md or kdoc.md, those win.
 
 ## Working order
 

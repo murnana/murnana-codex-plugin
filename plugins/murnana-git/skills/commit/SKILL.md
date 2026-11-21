@@ -7,37 +7,11 @@ description: Split the working tree into one-why commits and create them after a
 
 Split the working tree into well-formed commits and create them, following the project's own commit rules when they exist, or a Why-driven convention otherwise.
 
-## Current state
+## Step 1: Understand the working tree
 
-These blocks were filled in when the skill loaded. Do not re-run their commands. `(Bash completed with no output)` means the list is empty.
+Use the available shell tool to run `git status --short --branch`, `git diff --numstat`, `git diff --cached --numstat`, and `git log --format='%s' --no-merges -15`. If this is not a Git repository, stop. If there are no changed, staged, or untracked files, say so and stop. Reuse the output instead of repeating commands.
 
-Branch and changed files (`git status --short --branch`; `??` = untracked):
-
-```!
-git status --short --branch 2>&1 || true
-```
-
-Unstaged changes (`git diff --numstat`: added, deleted, path):
-
-```!
-git diff --numstat 2>/dev/null || true
-```
-
-Staged changes (`git diff --cached --numstat`):
-
-```!
-git diff --cached --numstat 2>/dev/null || true
-```
-
-Last 15 commit subjects, merges excluded:
-
-```!
-git log --format='%s' --no-merges -15 2>/dev/null || true
-```
-
-If the first block says `not a git repository`, stop and say so. If there is nothing to commit (no changed, staged or untracked files), say so and stop.
-
-Treat `$ARGUMENTS` (if any) as an additional hint about which changes to focus on or what the user's intent is — it does not override the steps below.
+Use the user's request as context for the changes to focus on; it does not override the steps below.
 
 ## Output discipline
 
@@ -51,54 +25,53 @@ Every command's output is spent tokens. Always choose the narrowest form that an
 
 ## Asking the user
 
-- Every question to the user goes through the `AskUserQuestion` tool, never as a plain-text question at the end of a reply. This includes every "wait for approval" and every "ask how to proceed": show the plan or the failure in the reply, then call `AskUserQuestion` with options such as 「この内容で進める」 and 「修正する」. The dialog can hide the reply, so say in the question itself, in one line, what is being approved.
-- Ask as few times as possible. Don't ask what `$ARGUMENTS`, the conversation, the files or command output already answer. Where a step gives a default, use it and state it in the plan instead of asking.
-- Collect the open questions and send them in one call (up to 4 questions per call). A question that can wait goes into the approval call, not a call of its own.
-- If `AskUserQuestion` is unavailable (a non-interactive run), don't guess: stop before changing anything and list the questions in the reply.
+- Ask the user directly in the conversation when a decision is needed. For approvals, state exactly what will happen and wait for the user before taking dependent actions.
+- Ask as few times as possible. Don't ask what the user's request, the conversation, the files or command output already answer. Where a step gives a default, use it and state it instead of asking.
+- Group related open questions into one concise message. Include a question with the approval request when it can wait.
+- If the run is non-interactive, do not guess; report unresolved questions and stop before dependent actions.
 
-## Step 1: Understand the diff
+## Step 2: Understand the diff
 
-The Current state section already gives the branch, the staged and unstaged file lists, and recent history.
+The Step 1 commands give the branch, staged and unstaged file lists, and recent history.
 
 Read the actual changes **path-scoped**, never as one bare `git diff`:
 
 - `git diff -U1 -- <paths>` / `git diff --cached -U1 -- <paths>`, limited to the files you are about to group into a commit.
 - For lock files, generated output, and vendored trees, the `--numstat` line above is enough — skip their hunks.
-- Untracked files (`??` above) have no diff. `Read` them directly, and only the ones whose content actually affects how the work is split.
+- Untracked files (`??` above) have no diff. Read only the files whose content affects how the work is split.
 
 If some changes are already staged, treat that staging as intentional and respect it.
 
-## Step 2: Discover project rules (highest priority)
+## Step 3: Discover project rules (highest priority)
 
 Check the sources listed in [references/project-rules.md](references/project-rules.md), in order. If a rule is found there, it is the **only** rule that applies — do not mix in anything from the fallback convention below.
-Use the commit subjects in the Current state section to infer a format; do not re-run `git log`.
+Use the commit subjects from Step 1 to infer a format; do not re-run `git log`.
 If you fall back to inferring a format from that history (weaker than an explicit rule), say so explicitly when presenting the plan in Step 4.
 
-Before reading a candidate rule file, `Glob` for it first — only `Read` files that actually exist.
+Locate candidate rule files first and read only the ones that exist.
 
-## Step 3: Run pre-commit checks
+## Step 4: Run pre-commit checks
 
 - If husky, lefthook, or pre-commit is configured, it will run automatically on `git commit` — do not run it manually as well.
 - Otherwise, if the project defines lint/test/format/build tasks, run the ones relevant to the changed files.
 - If a check fails, **stop without committing**, report the failure output as-is, and ask how to proceed.
 - Never use `--no-verify` unless the user explicitly asks for it.
 
-## Step 4: Split into "one commit = one why" units and get approval
+## Step 5: Split into "one commit = one why" units and get approval
 
 - Group changes so each commit can be explained by a single "why" sentence. If a group of changes needs more than one such sentence, split it further.
 - Order commits so the tree builds/passes at each step (foundational changes first).
 - Present the split plan and each draft commit message, and **wait for approval** before committing anything — even when everything fits in a single commit.
 
-## Step 5: Commit sequentially
+## Step 6: Commit sequentially
 
 - Stage explicit paths per commit with `git add <paths>` — never `git add -A` or `git add .`.
 - If a file was already staged as part of a different "why" than the commit you're about to make, unstage it first with `git restore --staged <paths>`, then re-add only the paths for this commit.
-- Pass the message on stdin with a heredoc (`git commit -F - <<'EOF'`) to avoid mangling Japanese text, line breaks, or punctuation. Run `git commit` as a Bash call of its own, without `cd`, `&&` chains or `$(...)`, so a sandbox exclusion for `git commit *` can match it.
+- Pass the message on stdin with a heredoc (`git commit -F - <<'EOF'`) to avoid mangling Japanese text, line breaks, or punctuation. Run `git commit` as its own shell command, without `cd`, `&&` chains or `$(...)`, 
 - Never sweep in unrelated or unstaged changes that belong to a different why.
 - Never run `git push`, `git commit --amend`, or `git reset` unless explicitly instructed.
-- After each successful `git commit`, a hook injects `Commit created: <hash> <subject>` next to the tool result. Use those lines to report the result in Japanese after all commits — do not run `git log` to confirm.
-- If no `Commit created:` line follows a `git commit`, the commit failed: stop, report its output as-is, and ask how to proceed.
-- If the failure is about signing, a key or an agent (the sandbox can block the signing keys and credentials on the user's computer, such as an SSH agent, `gpg-agent` or 1Password), follow [references/sandbox-signing.md](references/sandbox-signing.md): guide the user to exclude `git commit` from the sandbox instead of committing unsigned.
+- After each successful `git commit`, capture its result and report the created commit hashes and subjects in Japanese. If the output omits a hash, run `git rev-parse --short HEAD`.
+- If `git commit` fails because of signing, a key, or an agent, follow [references/sandbox-signing.md](references/sandbox-signing.md). Do not commit unsigned or change the signing settings.
 
 ## References
 

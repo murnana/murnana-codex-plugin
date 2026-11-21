@@ -2,35 +2,24 @@
 
 ## Step 1: Confirm the diagnosis
 
-If `gh` is installed but `gh auth status` reports no login or a keyring/token error, first suspect the sandbox: follow [sandbox-credentials.md](sandbox-credentials.md), which offers this fallback as one of its options.
+If `gh` is installed but `gh auth status` reports an authentication or credential-store error, first consider whether the current Codex sandbox cannot access host credentials; see [sandbox-credentials.md](sandbox-credentials.md).
 
-Show the user exactly what failed — the output of `gh auth status` from the dynamic context block, and, if `gh` itself is missing, the shell's "command not found".
+Report the exact error. If `gh` itself is missing, report that the shell could not find the command.
 
-## Step 2: Ask, don't act
+## Step 2: Ask before changing the environment
 
-Use `AskUserQuestion` with options along the lines of:
-
-- Install the `gh` CLI
-- Configure the GitHub MCP server
-- Abort
-
-Never silently install a CLI tool or edit MCP configuration — both are environment-level changes that need explicit consent.
+Ask the user whether to install the `gh` CLI, use an already configured GitHub MCP server, or stop. Do not install tools or change MCP configuration without explicit consent.
 
 ## Step 3a: If the user chooses to install `gh`
 
-Point them to the official install instructions for their platform rather than guessing a package manager command; only run an install command they've explicitly approved:
+Point them to the official installation instructions for their platform and run an installation only after they explicitly approve it:
 
-- macOS (Homebrew): <https://github.com/cli/cli/blob/trunk/docs/install_macos.md#homebrew>
-- Windows (WinGet): <https://github.com/cli/cli/blob/trunk/docs/install_windows.md#winget>
+- macOS: <https://github.com/cli/cli/blob/trunk/docs/install_macos.md>
+- Windows: <https://github.com/cli/cli/blob/trunk/docs/install_windows.md>
 - Linux: <https://github.com/cli/cli/blob/trunk/docs/install_linux.md>
 
-After install, re-run `gh auth status` and continue the skill from Step 1.
+After installation, run `gh auth status` and continue the skill from its first step.
 
-## Step 3b: If the user chooses the GitHub MCP server
+## Step 3b: If the user chooses a GitHub MCP server
 
-Point to <https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md> for the setup procedure (a GitHub PAT or OAuth, then `claude mcp add` or an `.mcp.json` entry) — link only, don't inline the whole guide here.
-
-Once the MCP server is configured:
-
-- Re-map the skill's `gh pr create` / `gh pr view` / `gh repo view` calls to the equivalent MCP tool calls (e.g. `create_pull_request`, `get_pull_request`, `get_repository`). Tool names may differ by server version — check the available MCP tools at runtime rather than hardcoding them.
-- This plugin's `allowed-tools` is scoped to `Bash(gh ...)` forms only, so MCP tool calls are **not** pre-authorized — the user will see a normal permission prompt for each one. This is expected; do not try to work around it.
+Use the GitHub MCP integration if it is already available in the Codex session. Map the required GitHub CLI operations to the available MCP tools (for example, pull request creation, pull request lookup, and repository lookup). Tool names vary by server version, so inspect available tools at runtime. If no server is configured, explain that setup is needed and wait for the user's approval before changing MCP configuration.

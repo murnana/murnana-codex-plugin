@@ -19,7 +19,7 @@ Stop at the first source that gives a version such as `5.4`:
 
 1. The user's message or earlier conversation.
 2. A `*.uproject` file in the working directory (Glob `**/*.uproject`, then Read it): the `EngineAssociation` value, when it looks like `5.4`. A GUID there means a source build; it gives no version.
-3. Ask with the `AskUserQuestion` tool, never as plain reply text, and wait for the answer before searching. Question: 「使用している Unreal Engine のバージョンを教えてください。」 Options: the three newest 5.x releases you know of; the user can type another via "Other". Without the tool, ask in the reply.
+3. Ask the user directly for the Unreal Engine version and wait for the answer before searching. Suggest a few currently supported 5.x versions only if known; allow the user to enter another version.
 
 Ask at most once per conversation: reuse the version for every later UE5 question unless the user names another.
 

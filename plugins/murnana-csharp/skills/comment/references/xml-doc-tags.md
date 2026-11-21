@@ -1,6 +1,6 @@
 # XML Documentation Comments (`///`)
 
-Based on Microsoft Learn, "Generate XML API documentation comments" (https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/xmldoc/) and "Recommended XML tags for C# documentation comments" (https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/xmldoc/recommended-tags), © Microsoft Corporation, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Summarized, reorganized and adapted by AI (Claude); not the original text and not endorsed by Microsoft.
+Based on Microsoft Learn, "Generate XML API documentation comments" (https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/xmldoc/) and "Recommended XML tags for C# documentation comments" (https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/xmldoc/recommended-tags), © Microsoft Corporation, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Summarized, reorganized and adapted by AI (Codex); not the original text and not endorsed by Microsoft.
 
 ## What a doc comment is for
 

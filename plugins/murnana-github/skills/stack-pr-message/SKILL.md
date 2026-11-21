@@ -9,14 +9,14 @@ Write a title and body for each open PR in the current stack — each describing
 
 ## Current state
 
-Run these first, each as its own Bash call, exactly as written:
+Run these first, each as its own shell command, exactly as written:
 
 ```bash
 gh auth status 2>&1 || true
 gh stack view --json
 ```
 
-Treat `$ARGUMENTS` (if any) as a hint about the overall goal of the stack — it doesn't override the steps below.
+Treat the user's request (if any) as a hint about the overall goal of the stack — it doesn't override the steps below.
 
 ## Output discipline
 
@@ -36,17 +36,17 @@ Copy this checklist into your response and tick it off:
 
 ## Asking the user
 
-- Every question to the user goes through the `AskUserQuestion` tool, never as a plain-text question at the end of a reply. This includes every "wait for approval" and every "ask how to proceed": show the plan or the failure in the reply, then call `AskUserQuestion` with options such as 「この内容で進める」 and 「修正する」. The dialog can hide the reply, so say in the question itself, in one line, what is being approved.
-- Ask as few times as possible. Don't ask what `$ARGUMENTS`, the conversation, the files or command output already answer. Where a step gives a default, use it and state it in the plan instead of asking.
-- Collect the open questions and send them in one call (up to 4 questions per call). A question that can wait goes into the approval call, not a call of its own.
-- If `AskUserQuestion` is unavailable (a non-interactive run), don't guess: stop before changing anything and list the questions in the reply.
+- Ask the user directly in the conversation when a decision is needed. For approvals, state exactly what will happen and wait for the user before taking dependent actions.
+- Ask as few times as possible. Don't ask what the user's request, the conversation, the files or command output already answer. Where a step gives a default, use it and state it instead of asking.
+- Group related open questions into one concise message. Include a question with the approval request when it can wait.
+- If the run is non-interactive, do not guess; report unresolved questions and stop before dependent actions.
 
 ## Step 1: Read the stack
 
 - `gh stack view --json` failed (exit 2) → the current branch isn't in a stack. Stop and say so.
 - From `branches[]` (bottom to top), take the layers that have `pr.number` and `pr.state == "OPEN"`. Skip merged and queued PRs; they are not edited.
 - Branches without a PR → tell the user to run `/murnana-github:stack-create` (or `gh stack submit --auto`) first; draft messages only for layers that have PRs.
-- `gh auth status` reported no login, or `gh` is missing → stop and ask, per `${PLUGIN_ROOT}/skills/pr-create/references/gh-fallback-mcp.md`.
+- `gh auth status` reported no login, or `gh` is missing → stop and ask, per `../pr-create/references/gh-fallback-mcp.md`.
 
 ## Step 2: Read each layer
 
@@ -63,9 +63,9 @@ gh pr diff <n> --name-only
 
 Apply the same discovery as pr-create, reading the shared references:
 
-1. `${PLUGIN_ROOT}/skills/pr-create/references/project-rules.md` — project conventions are authoritative.
-2. `${PLUGIN_ROOT}/skills/pr-create/references/pr-template-discovery.md` — if a template exists, use it for every layer.
-3. Neither → `${PLUGIN_ROOT}/skills/pr-create/references/pr-message.md` (emoji title + なぜ / 影響範囲 / デバッグ方法).
+1. `../pr-create/references/project-rules.md` — project conventions are authoritative.
+2. `../pr-create/references/pr-template-discovery.md` — if a template exists, use it for every layer.
+3. Neither → `../pr-create/references/pr-message.md` (emoji title + なぜ / 影響範囲 / デバッグ方法).
 
 In every case, add the stack section from [references/stack-message.md](references/stack-message.md) — unless the project's own rules forbid extra sections.
 
@@ -85,7 +85,7 @@ Show, for every layer bottom to top: PR number, branch, new title, and the full 
 Run `git rev-parse --absolute-git-dir` once; the body file is `<that dir>/PR_BODY.md` (inside `.git/`, so it is never committed). Then, for each approved layer:
 
 1. Write the layer's body to that file with the `Write` tool, exactly as approved (overwrite it for each layer).
-2. Run, as a Bash call of its own:
+2. Run, as its own shell command:
 
    ```bash
    gh pr edit <n> --title "<title>" --body-file <git dir>/PR_BODY.md
@@ -108,4 +108,4 @@ Run `git rev-parse --absolute-git-dir` once; the body file is `<that dir>/PR_BOD
 - Stack section spec, title rules, examples:
   [references/stack-message.md](references/stack-message.md)
 - Shared with pr-create (project rules, template discovery, fallback format, `gh` fallback):
-  `${PLUGIN_ROOT}/skills/pr-create/references/`
+  `../pr-create/references/`

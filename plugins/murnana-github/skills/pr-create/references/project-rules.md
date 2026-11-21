@@ -4,7 +4,7 @@ Check these in order. The first rule found is the **only** rule that applies for
 
 | Kind | Where to look | What to do if found |
 |---|---|---|
-| Instructions | `CONTRIBUTING.md`, `.github/CONTRIBUTING.md`, `CLAUDE.md` (repo root and subdirectories), any PR-related convention documented under `docs/` | Follow it exactly as written |
+| Instructions | `CONTRIBUTING.md`, `.github/CONTRIBUTING.md`, `AGENTS.md` (repository root and subdirectories), any PR-related convention documented under `docs/` | Follow it exactly as written |
 | Template | See [pr-template-discovery.md](pr-template-discovery.md) — don't duplicate the search order here | Use the discovered template as-is |
 | Required checks | `.github/workflows/*.yml` (job names hint at what must pass), package manager scripts, `Makefile`, or equivalent project-specific tooling (not necessarily Node.js — could be Unity, Unreal Engine, Python, etc.) | Run the relevant ones before pushing (see SKILL.md Step 3) |
-| Base branch | `gh repo view --json defaultBranchRef`, or an explicit convention documented in `CONTRIBUTING.md`/`CLAUDE.md` (e.g. PRs target `develop`, not `main`) | Use the discovered default unless the user specifies otherwise |
+| Base branch | `gh repo view --json defaultBranchRef`, or an explicit convention documented in `CONTRIBUTING.md`/`AGENTS.md` (e.g. PRs target `develop`, not `main`) | Use the discovered default unless the user specifies otherwise |

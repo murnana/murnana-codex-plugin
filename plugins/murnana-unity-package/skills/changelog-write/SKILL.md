@@ -1,6 +1,6 @@
 ---
 name: changelog-write
-description: Write or update the CHANGELOG.md of a Unity Package Manager (UPM) package (a folder whose package.json has a reverse-domain name such as com.company.pkg), or cut its release and bump the version in package.json. Use for UPM package changelogs, release notes and releases. Not for npm packages, Claude Code plugins, a Unity project's bundleVersion, or Packages/manifest.json.
+description: Write or update the CHANGELOG.md of a Unity Package Manager (UPM) package (a folder whose package.json has a reverse-domain name such as com.company.pkg), or cut its release and bump the version in package.json. Use for UPM package changelogs, release notes and releases. Not for npm packages or Codex plugins, a Unity project's bundleVersion, or Packages/manifest.json.
 ---
 
 # Changelog Write (UPM package)
@@ -17,7 +17,7 @@ git describe --tags --abbrev=0 2>/dev/null || true
 git remote get-url origin 2>/dev/null || true
 ```
 
-Treat `$ARGUMENTS` (if any) as a hint about which changes to record. Run Step 8 as well only when the argument or request is just a release request or a version ("release", "バージョンを切って", "1.2.0"). If it's ambiguous (e.g. "fixed release notes"), ask.
+Treat the user's request (if any) as a hint about which changes to record. Run Step 8 as well only when the argument or request is just a release request or a version ("release", "バージョンを切って", "1.2.0"). If it's ambiguous (e.g. "fixed release notes"), ask.
 
 For a release request, run Steps 1, 2 and 4, then Step 5. If Step 5 finds changes not yet under `[Unreleased]`, draft and approve them (Steps 6–7) first. Then run Step 8.
 
@@ -36,22 +36,22 @@ Copy this checklist into the response and update it as work proceeds:
 
 ## Asking the user
 
-- Every question to the user goes through the `AskUserQuestion` tool, never as a plain-text question at the end of a reply. This includes every "wait for approval" and every "ask how to proceed": show the plan or the failure in the reply, then call `AskUserQuestion` with options such as 「この内容で進める」 and 「修正する」. The dialog can hide the reply, so say in the question itself, in one line, what is being approved.
-- Ask as few times as possible. Don't ask what `$ARGUMENTS`, the conversation, the files or command output already answer. Where a step gives a default, use it and state it in the plan instead of asking.
-- Collect the open questions and send them in one call (up to 4 questions per call). A question that can wait goes into the approval call, not a call of its own.
-- If `AskUserQuestion` is unavailable (a non-interactive run), don't guess: stop before changing anything and list the questions in the reply.
+- Ask the user directly in the conversation when a decision is needed. For approvals, state exactly what will happen and wait for the user before taking dependent actions.
+- Ask as few times as possible. Don't ask what the user's request, the conversation, the files or command output already answer. Where a step gives a default, use it and state it instead of asking.
+- Group related open questions into one concise message. Include a question with the approval request when it can wait.
+- If the run is non-interactive, do not guess; report unresolved questions and stop before dependent actions.
 
 ## Step 1: Locate the package and its changelog
 
 - Find UPM packages with the procedure in [references/unity-package.md](references/unity-package.md) ("Finding the package"): a `package.json` with a reverse-domain `name`, outside the build and cache folders listed there.
 - **If no UPM package is found, stop.** Tell the user that this skill only handles UPM packages, and edit nothing. Don't fall back to an npm `package.json` or a repository-root changelog.
 - The changelog is `CHANGELOG.md` in the same folder as that `package.json`.
-- If the repository holds several packages (several `Packages/<name>/`, or `file:` references in `Packages/manifest.json`), pick the one whose paths changed. If several still fit, ask with `AskUserQuestion`, listing each package's `name` and path.
+- If the repository holds several packages (several `Packages/<name>/`, or `file:` references in `Packages/manifest.json`), pick the one whose paths changed. If several still fit, ask the user directly, listing each package's `name` and path.
 - Read the package's `package.json`: `name`, `version`, `unity`, `unityRelease`, `changelogUrl`. If `changelogUrl` points elsewhere, follow [references/unity-package.md](references/unity-package.md) ("The changelog in the Package Manager") before editing.
 
 ## Step 2: Discover project rules (highest priority)
 
-Check the sources in [references/project-rules.md](references/project-rules.md). A project rule overrides anything in this skill and its references: language, categories, version scheme, link format, tag pattern, who owns `version`. Glob for a candidate file before reading it.
+Check the sources in [references/project-rules.md](references/project-rules.md). A project rule overrides anything in this skill and its references: language, categories, version scheme, link format, tag pattern, who owns `version`. Locate candidate files before reading them.
 
 ## Step 3: New file only — pick format version, language, versioning
 
@@ -65,11 +65,11 @@ Check the sources in [references/project-rules.md](references/project-rules.md).
 
 - Keep the Keep a Changelog version its preamble links to. Don't upgrade it on its own: the spec says to pin the version followed. If it's older than the latest (check it with the reference's procedure), mention that once and let the user decide.
 - Keep its language, heading style, category order, pre-release suffixes and link-reference format, even where they differ from the reference. Note whether released files keep an empty `[Unreleased]`.
-- Find the last release. Use the newest `## [x.y.z]` heading and its link reference at the bottom, which often names a tag or commit. Check that it matches `version` in `package.json`; if they disagree, say so. If there is no heading, use the tag from `git describe` above. If neither exists, use the whole history (drop the `<last-release>..` range) or ask. In a repository with no commits, rely on `$ARGUMENTS` and the conversation only.
+- Find the last release. Use the newest `## [x.y.z]` heading and its link reference at the bottom, which often names a tag or commit. Check that it matches `version` in `package.json`; if they disagree, say so. If there is no heading, use the tag from `git describe` above. If neither exists, use the whole history (drop the `<last-release>..` range) or ask. In a repository with no commits, rely on the user's request and the conversation only.
 
 ## Step 5: Collect changes
 
-- Start from `$ARGUMENTS` and the conversation. If the user described the changes, those come first.
+- Start from the user's request and the conversation. If the user described the changes, those come first.
 - Then read what changed since the last release, scoped to the package folder:
   - `git log --oneline --no-merges <last-release>..HEAD -- <package-path>`
   - `git diff --numstat <last-release>..HEAD -- <package-path>`, then `git diff -U1` only for the files needed to understand a change. Skip `.meta`-only churn unless a `guid:` line changed.

@@ -13,7 +13,7 @@ How to word each changelog entry. These rules come from the plugin owner. Where 
 ## The rules
 
 1. **Describe behavior, not code.** Say what users can now do, or which symptom no longer occurs. Leave out function, class, endpoint and file names. The reader is a user deciding whether to upgrade, not a reviewer reading the diff.
-   - **Exception: names users type themselves.** CLI commands and flags, configuration keys, environment variables and slash commands are the user interface. Name them in backticks, because that's what users search for. Still say what the change lets them do: "Added `--dry-run` to preview the changes without applying them", not just "Added `--dry-run`".
+   - **Exception: names users type themselves.** CLI commands and flags, configuration keys, environment variables are the user interface. Name them in backticks, because that's what users search for. Still say what the change lets them do: "Added `--dry-run` to preview the changes without applying them", not just "Added `--dry-run`".
 2. **Use the past tense.** English: start with a past-tense verb ("Added…", "Changed…", "Fixed…", "Deprecated…"). Japanese: end with 「〜した」 or 「〜できるようにした」, not 「〜する」 or a bare noun phrase.
 3. **Record small changes too.** A wording fix in an error message or a changed default counts if users can notice it. Changes to configuration, to dependencies that users install or configure, and to the minimum supported runtime or OS are user-visible as well: integrators need them. The only filter is "can this be described as behavior?" If it can't, see "When to ask instead of writing".
 4. **Link the source.** If an issue, PR, ticket or discussion prompted the change, end the entry with its full URL as an inline Markdown link: `([#18](https://github.com/owner/repo/pull/18))`. Use the ticket key as the link text for non-GitHub trackers (`([PROJ-123](https://…))`). Link several sources with commas. If no source can be found, leave the link out and say so when presenting the draft. Never invent a URL.
@@ -134,7 +134,7 @@ Changed or Fixed? If the old behavior was a bug, use Fixed. If it worked as desi
 
 ## When to ask instead of writing
 
-Some changes can't be described as behavior: an internal refactor, test-only changes, CI configuration, code formatting, a dependency bump with no visible effect. Don't make up a user-facing effect for them, and don't silently drop them either. List them separately when presenting the draft and ask with `AskUserQuestion` for each group:
+Some changes can't be described as behavior: an internal refactor, test-only changes, CI configuration, code formatting, a dependency bump with no visible effect. Don't make up a user-facing effect for them, and don't silently drop them either. List them separately when presenting the draft and ask directly in the conversation for each group:
 
 - leave it out (the usual answer for refactors and tests), or
 - record it, with wording the user supplies or approves (for example a dependency bump that changes the minimum supported runtime, which is really a Changed entry).

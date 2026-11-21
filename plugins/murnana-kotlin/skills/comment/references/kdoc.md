@@ -1,6 +1,6 @@
 # KDoc reference
 
-Sources (summarized and adapted by Claude; not the original text):
+Sources (summarized and adapted by Codex; not the original text):
 
 - "Document Kotlin code: KDoc" — https://kotlinlang.org/docs/kotlin-doc.html
 - "Coding conventions: Documentation comments" — https://kotlinlang.org/docs/coding-conventions.html#documentation-comments

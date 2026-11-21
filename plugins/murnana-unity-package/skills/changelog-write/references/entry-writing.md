@@ -146,7 +146,7 @@ Changed or Fixed? If the old behavior was a bug, use Fixed. If it worked as desi
 
 ## When to ask instead of writing
 
-Some changes can't be described as behavior: an internal refactor, test-only changes (`Tests/`), CI configuration, code formatting, `.meta` churn from re-importing, a dependency bump with no visible effect. Don't make up a user-facing effect for them, and don't silently drop them either. List them separately when presenting the draft and ask with `AskUserQuestion` for each group:
+Some changes can't be described as behavior: an internal refactor, test-only changes (`Tests/`), CI configuration, code formatting, `.meta` churn from re-importing, a dependency bump with no visible effect. Don't make up a user-facing effect for them, and don't silently drop them either. List them separately when presenting the draft and ask directly in the conversation for each group:
 
 - leave it out (the usual answer for refactors and tests), or
 - record it, with wording the user supplies or approves (for example a dependency bump that raises the minimum Unity version, which is really a Changed entry).

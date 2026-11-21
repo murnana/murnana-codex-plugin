@@ -1,7 +1,7 @@
 <!-- kept in sync with plugins/murnana-git/skills/commit/references/commit-message.md —
      this table is duplicated rather than shared because each plugin is independently
      installable and a skill's references/ links only resolve within its own plugin
-     tree (${CLAUDE_PLUGIN_ROOT} is per-plugin). When editing one, check the other. -->
+     tree (the plugin root is per-plugin). When editing one, check the other. -->
 
 # Fallback PR format (no template found)
 

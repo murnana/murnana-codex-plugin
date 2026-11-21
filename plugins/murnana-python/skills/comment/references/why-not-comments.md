@@ -30,7 +30,7 @@ Never invent a reason that sounds plausible. Look, in order:
 1. The conversation: the user's request, the discussion that led to the code.
 2. The code and config around it: `requires-python` in `pyproject.toml`, pinned versions, callers of the function, nearby comments and tests.
 3. History: `git log -L <start>,<end>:<file>` (or `git blame -L <start>,<end> <file>`) to find the commit that introduced the lines, then `git show <sha>` for its message and the issue or PR it references.
-4. The user, with `AskUserQuestion`: show the code and the alternative you think a reader would suggest, and ask why it wasn't used.
+4. The user, directly in the conversation: show the code and the alternative you think a reader would suggest, and ask why it wasn't used.
 
 If none of these gives the reason, don't write the comment. List the spot in your reply so the user can fill it in.
 

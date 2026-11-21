@@ -4,7 +4,7 @@ Check these in order. The first rule found is the **only** rule that applies —
 
 | Kind | Where to look | What to do if found |
 |---|---|---|
-| Instructions | `CLAUDE.md` (repo root and subdirectories), `CONTRIBUTING.md`, `.github/CONTRIBUTING.md`, any commit convention documented under `docs/` | Follow it exactly as written |
+| Instructions | `AGENTS.md` (repository root and subdirectories), `CONTRIBUTING.md`, `.github/CONTRIBUTING.md`, any commit convention documented under `docs/` | Follow it exactly as written |
 | Message template | The file pointed to by `git config --get commit.template`, `.gitmessage` | Use it as the message skeleton |
 | Message linting | `commitlint.config.*`, `.commitlintrc*`, a `commitlint` key in `package.json` | Write messages that pass the configured rules (e.g. Conventional Commits) |
 | Pre-commit checks | `.husky/`, `lefthook.yml`, `.pre-commit-config.yaml`, a `Makefile`, `scripts` in `package.json`, `.github/workflows/` | Let these run via `git commit` (see SKILL.md Step 3); don't duplicate them manually |

@@ -6,7 +6,7 @@ Source: Takuto Wada (@t_wada), post on X, 2017-09-05 (JST) — https://x.com/t_w
 
 In a reply the same day, t_wada confirmed that "Why not" means why another approach was not taken: the things deliberately *not* done are what to leave in code comments, for later readers and for oneself. Code can only show what was done; what was deliberately not done has no place to live except a comment.
 
-The guidance below is Claude's own explanation of that principle applied to Kotlin; it is not t_wada's text.
+The guidance below is Codex's own explanation of that principle applied to Kotlin; it is not t_wada's text.
 
 ## The split
 

@@ -20,34 +20,36 @@ Follow these in every step. When a step seems to conflict with one, the rule win
 2. **Never delete** license or copyright headers, tool directives (`// ktlint-disable`, `//noinspection`, `// @formatter:off/on`, `// language=`, `// region`/`// endregion`), the reason next to `@Suppress`/`@OptIn`, or an existing `TODO`/`FIXME`. You may reword them; a vague TODO goes to the user as a question.
 3. **Never invent a reason.** Every Why or Why not you write needs evidence: a commit you read (`git show`), an issue reference already in the code, or the user's answer. Carry issue IDs (`#42`, `PROJ-123`) from the evidence into the comment. No hedged reasons ("probably", "may be because") and no "confirm this" placeholders in the code.
 4. **Document only what the code shows.** `@throws` only for a `throw`, `require`, `check` or `error()` you can see in the body or a callee whose contract you read (or hovered). `null` meanings only for paths you can see. Write no units, ranges, threading, dispatcher or cancellation claims you cannot point to in the declaration, its body, or an existing doc; a guess becomes a question.
-5. **If you cannot ask** (no `AskUserQuestion` tool, or a non-interactive run), don't stop and don't guess: leave that spot as it is and list the question in the report.
+5. **If you cannot ask** (or a non-interactive run), don't stop and don't guess: leave that spot as it is and list the question in the report.
 
 ## Working efficiently
 
-- Use Bash only for the `kt_comments.py` and `git` commands written here, exactly as written, one command per call: no shell variables, `;`, `&&`, pipes or `cd`. Other forms don't match the pre-approved tools and trigger a permission prompt. List files with Glob, search with Grep, read with Read; never `ls`, `cat`, `grep` or `find` in Bash.
+- Use the shell for repository and project commands. Keep commands narrow, read-only when possible, and within the scope of the user's request. Use the available file and search capabilities to inspect source files.
 - Send independent calls together in one message (all of Step 2's commands; Step 5's checks 1 and 2).
 - Read each target file once. After an `Edit`, don't Read the file again to confirm; the tool reports failures.
 - Code pasted into the conversation instead of a file: skip the snapshot and the script commands, apply every other step to the pasted code, and return the result in the reply.
 
+The hook environment variable `PLUGIN_ROOT` is not a skill path. Set `skill_dir` to the directory containing this loaded `SKILL.md`, and use `$skill_dir/scripts/...` to run bundled scripts.
+
 ## Step 1: Fix the scope and take a snapshot
 
-1. Target = `$ARGUMENTS` (a file, directory or declaration name). If empty, use the `.kt`/`.kts` files from `git status --short`. If that is empty too, ask.
-2. Resolve the target to a list of files. Skip generated code (under `build/`, `generated/`, or with a "generated" header) unless named. For a declaration name, find its file with LSP `workspaceSymbol` if available, else Grep `(class|interface|object|fun|val|var|typealias) Name\b`. Decide whether to use LSP at all (Step 0 in [references/lsp.md](references/lsp.md)).
+1. Target = the user's request (a file, directory or declaration name). If empty, use the `.kt`/`.kts` files from `git status --short`. If that is empty too, ask.
+2. Resolve the target to a list of files. Skip generated code (under `build/`, `generated/`, or with a "generated" header) unless named. For a declaration name, find its file with LSP `workspaceSymbol` if available, otherwise use text search `(class|interface|object|fun|val|var|typealias) Name\b`. Decide whether to use LSP at all (Step 0 in [references/lsp.md](references/lsp.md)).
 3. Find project settings, once: `.editorconfig` (`max_line_length`), ktlint and detekt configs (`UndocumentedPublic*` rules), Dokka setup. Note whether the module is a library (KDoc on every public declaration) or an application (KDoc on the API other modules use). If most `internal` declarations already have KDoc, pass `--internal` to `list`.
 4. Snapshot the files before any edit, and remember the printed directory:
 
    ```
-   python3 ${PLUGIN_ROOT}/skills/comment/scripts/kt_comments.py snapshot <files...>
+   python3 "$skill_dir/scripts/kt_comments.py" snapshot <files...>
    ```
 
 ## Step 2: Inventory
 
 Collect, without reading more than needed:
 
-- **Existing comments and undocumented API**: `python3 ${PLUGIN_ROOT}/skills/comment/scripts/kt_comments.py list <files...>`. It tags each comment `DOC`, `LICENSE`, `DIRECTIVE`, `TODO`, `FIXME`, `LINE` or `BLOCK`, then prints `UNDOCUMENTED` for each public/protected declaration (in a public type, outside function bodies) without KDoc. `override` members are not listed: they inherit the parent's KDoc.
-- **Existing KDoc problems**: `python3 ${PLUGIN_ROOT}/skills/comment/scripts/kt_comments.py lint <files...>`.
+- **Existing comments and undocumented API**: `python3 "$skill_dir/scripts/kt_comments.py" list <files...>`. It tags each comment `DOC`, `LICENSE`, `DIRECTIVE`, `TODO`, `FIXME`, `LINE` or `BLOCK`, then prints `UNDOCUMENTED` for each public/protected declaration (in a public type, outside function bodies) without KDoc. `override` members are not listed: they inherit the parent's KDoc.
+- **Existing KDoc problems**: `python3 "$skill_dir/scripts/kt_comments.py" lint <files...>`.
 - **History of odd code**: for each `LINE`/`BLOCK` comment, and each spot that looks deliberate but strange, run `git log -L <start>,<end>:<file> --format=%h%n%s%n%b -n 3` and read the commit bodies. This is where Why and Why not usually are.
-- **Callers and tests**, only for declarations whose contract is unclear from the body: LSP as in [references/lsp.md](references/lsp.md), else Grep for the name in `*Test.kt`, `*Spec.kt`, `src/test/`, `src/commonTest/` and the sources. Read two or three call sites, not all.
+- **Callers and tests**, only for declarations whose contract is unclear from the body: LSP as in [references/lsp.md](references/lsp.md), otherwise use text search for the name in `*Test.kt`, `*Spec.kt`, `src/test/`, `src/commonTest/` and the sources. Read two or three call sites, not all.
 
 Then Read each target file once, in full.
 
@@ -74,7 +76,7 @@ Decide each line with this table:
 | A comment that contradicts the code | Don't fix either side: list it in the report (the code may be the bug). |
 | Commented-out code, change history, author/date notes | Delete; version control keeps them. Commented-out code with a reason for keeping it → ask. |
 
-Batch every question for the user into one `AskUserQuestion` call (up to 4 questions; one per spot; offer 「理由はない / 分からない」 as an option). Apply the answers before Step 4.
+Batch related questions into one concise message (offer 「理由はない / 分からない」 as an option). Apply the answers before Step 4.
 
 ## Step 4: Edit
 
@@ -98,7 +100,7 @@ Batch every question for the user into one `AskUserQuestion` call (up to 4 quest
 - `@property` for properties declared in the primary constructor, `@constructor` when the primary constructor needs its own note, `@receiver` for extension receivers. `@sample` points at an existing sample or test function.
 - KDoc has no `@deprecated` tag. For a deprecation, propose the `@Deprecated` annotation with a message and `ReplaceWith` in the report (rule 1).
 - Overrides that keep the parent's contract get no KDoc. Private members get KDoc only when the project already does so.
-- Every `[name]` link must resolve to a parameter, member or imported/qualified name in scope (LSP `workspaceSymbol` or Grep); qualified names use dots only.
+- Every `[name]` link must resolve to a parameter, member or imported/qualified name in scope (LSP `workspaceSymbol` or text search); qualified names use dots only.
 - Place KDoc directly above the declaration, above its annotations. Write `//` comments with a space after `//`, next to the line they explain.
 - An `UNDOCUMENTED` declaration you can't describe from evidence (rule 4) → ask; don't write a summary that only restates the name.
 
@@ -106,8 +108,8 @@ Batch every question for the user into one `AskUserQuestion` call (up to 4 quest
 
 Run each check, fix what your edits caused, and re-run until clean, at most 3 rounds:
 
-1. `python3 ${PLUGIN_ROOT}/skills/comment/scripts/kt_comments.py check --base <snapshot dir> <files...>`: every file must print `OK`. A `CODE` line means you changed code or a string literal: undo that change. A `DIRECTIVE` or `LICENSE` line means you broke rule 2: restore that comment exactly.
-2. `python3 ${PLUGIN_ROOT}/skills/comment/scripts/kt_comments.py lint <files...>`: no `ERROR` lines in KDoc you wrote or touched, and no `WARN` lines you caused. Leave pre-existing findings in comments you didn't touch for the report.
+1. `python3 "$skill_dir/scripts/kt_comments.py" check --base <snapshot dir> <files...>`: every file must print `OK`. A `CODE` line means you changed code or a string literal: undo that change. A `DIRECTIVE` or `LICENSE` line means you broke rule 2: restore that comment exactly.
+2. `python3 "$skill_dir/scripts/kt_comments.py" lint <files...>`: no `ERROR` lines in KDoc you wrote or touched, and no `WARN` lines you caused. Leave pre-existing findings in comments you didn't touch for the report.
 3. Re-run `list` and confirm every `UNDOCUMENTED` line in scope is gone, or listed in the report with the reason it was left.
 
 Don't run Gradle tasks unasked; suggest `detekt`, `ktlintCheck` or Dokka in the report when the project has them. If a command cannot run, say so in the report. Never report a check you did not run as passed.

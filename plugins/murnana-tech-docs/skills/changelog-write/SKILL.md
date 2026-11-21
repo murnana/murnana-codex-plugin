@@ -17,7 +17,7 @@ git describe --tags --abbrev=0 2>/dev/null || true
 git remote get-url origin 2>/dev/null || true
 ```
 
-Treat `$ARGUMENTS` (if any) as a hint about which changes to record. Run Step 8 as well only when the argument is just a release request or a version ("release", "バージョンを切って", "1.2.0"). If it's ambiguous (e.g. "fixed release notes"), ask.
+Treat the user's request (if any) as a hint about which changes to record. Run Step 8 as well only when the argument is just a release request or a version ("release", "バージョンを切って", "1.2.0"). If it's ambiguous (e.g. "fixed release notes"), ask.
 
 Copy this checklist into your response and update it as you go:
 
@@ -34,20 +34,20 @@ Copy this checklist into your response and update it as you go:
 
 ## Asking the user
 
-- Every question to the user goes through the `AskUserQuestion` tool, never as a plain-text question at the end of a reply. This includes every "wait for approval" and every "ask how to proceed": show the plan or the failure in the reply, then call `AskUserQuestion` with options such as 「この内容で進める」 and 「修正する」. The dialog can hide the reply, so say in the question itself, in one line, what is being approved.
-- Ask as few times as possible. Don't ask what `$ARGUMENTS`, the conversation, the files or command output already answer. Where a step gives a default, use it and state it in the plan instead of asking.
-- Collect the open questions and send them in one call (up to 4 questions per call). A question that can wait goes into the approval call, not a call of its own.
-- If `AskUserQuestion` is unavailable (a non-interactive run), don't guess: stop before changing anything and list the questions in the reply.
+- Ask the user directly in the conversation when a decision is needed. For approvals, state exactly what will happen and wait for the user before taking dependent actions.
+- Ask as few times as possible. Don't ask what the user's request, the conversation, the files or command output already answer. Where a step gives a default, use it and state it instead of asking.
+- Group related open questions into one concise message. Include a question with the approval request when it can wait.
+- If the run is non-interactive, do not guess; report unresolved questions and stop before dependent actions.
 
 ## Step 1: Locate the target changelog
 
 - Glob for `**/CHANGELOG.md`, and also `HISTORY*`, `NEWS*`, `RELEASES*`, skipping `node_modules/` and vendored trees.
 - In a monorepo, each component may keep its own changelog. Pick the one that matches the changed paths. For example, changes under `plugins/<name>/` may belong to `docs/plugins/<name>/CHANGELOG.md`. Project rules from Step 2 can say where it lives.
-- If several candidates still fit, or none exists and the location is unclear, ask with `AskUserQuestion`. A new top-level changelog goes at the repository root as `CHANGELOG.md`.
+- If several candidates still fit, or none exists and the location is unclear, ask the user directly. A new top-level changelog goes at the repository root as `CHANGELOG.md`.
 
 ## Step 2: Discover project rules (highest priority)
 
-Check the sources in [references/project-rules.md](references/project-rules.md). A project rule overrides anything in this skill and its references: language, categories, version scheme, link format, where entries go. Glob for a candidate file before reading it.
+Check the sources in [references/project-rules.md](references/project-rules.md). A project rule overrides anything in this skill and its references: language, categories, version scheme, link format, where entries go. Locate candidate files before reading them.
 
 ## Step 3: New file only — pick format version, language, versioning
 
@@ -60,11 +60,11 @@ Check the sources in [references/project-rules.md](references/project-rules.md).
 
 - Keep the Keep a Changelog version its preamble links to. Don't upgrade it on your own: the spec says to pin the version you follow. If it's older than the latest (check it with the reference's procedure), mention that once and let the user decide.
 - Keep its language, heading style, category order and link-reference format, even where they differ from the reference.
-- Find the last release. Use the newest `## [x.y.z]` heading and its link reference at the bottom, which often names a tag or commit. If there is none, use the tag from `git describe` above. If neither exists, use the whole history (drop the `<last-release>..` range) or ask. In a repository with no commits, rely on `$ARGUMENTS` and the conversation only.
+- Find the last release. Use the newest `## [x.y.z]` heading and its link reference at the bottom, which often names a tag or commit. If there is none, use the tag from `git describe` above. If neither exists, use the whole history (drop the `<last-release>..` range) or ask. In a repository with no commits, rely on the user's request and the conversation only.
 
 ## Step 5: Collect changes
 
-- Start from `$ARGUMENTS` and the conversation. If the user described the changes, those come first.
+- Start from the user's request and the conversation. If the user described the changes, those come first.
 - Then read what changed since the last release, scoped to the component's paths:
   - `git log --oneline --no-merges <last-release>..HEAD -- <paths>`
   - `git diff --numstat <last-release>..HEAD -- <paths>`, then `git diff -U1` only for the files you need to understand.

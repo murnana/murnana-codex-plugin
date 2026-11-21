@@ -8,7 +8,7 @@ Sources (checked 2026-11-13). Re-check the numbers there when GitHub changes the
 | File size | What GitHub does on `git push` | What the hook does |
 |---|---|---|
 | under 50 MiB | accepts | allows |
-| 50 MiB or more | warns, accepts | allows, tells Claude to warn the user |
+| 50 MiB or more | warns, accepts | allows, tells Codex to warn the user |
 | 100 MiB or more | blocks the push | blocks `git commit` (exit 2) |
 
 GitHub applies these limits to files that are not stored in Git LFS. A file stored in Git LFS is replaced in the repository by a pointer of about 130 bytes, so it is not subject to them (Git LFS has its own per-file limit that depends on the plan).
@@ -22,4 +22,4 @@ GitHub applies these limits to files that are not stored in Git LFS. A file stor
 ## Limits of this check
 
 - It is a per-file check. It does not measure the size of the whole push (GitHub enforces 2 GB per push on the compressed pack, which a sum of file sizes cannot predict) or of the repository.
-- It runs only for `git commit` issued through Claude Code's Bash tool.
+- It runs only when Codex invokes the matching shell command; it does not inspect commits made from a terminal or IDE.

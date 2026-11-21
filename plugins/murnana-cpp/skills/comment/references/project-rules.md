@@ -4,7 +4,7 @@ Check these in order. A convention found here overrides the defaults in SKILL.md
 
 | Kind | Where to look | What to take from it |
 |---|---|---|
-| Written rules | `CLAUDE.md` and `AGENTS.md` (root and the target's directories), `.claude/rules/`, `CONTRIBUTING.md`, a style guide under `docs/` (search for "comment", "Doxygen", "TODO") | Follow exactly: language, required tags, TODO format, what must or must not be commented |
+| Written rules | `AGENTS.md` (root and the target's directories), nested `AGENTS.md` files, `CONTRIBUTING.md`, a style guide under `docs/` (search for "comment", "Doxygen", "TODO") | Follow exactly: language, required tags, TODO format, what must or must not be commented |
 | Doxygen config | `Doxyfile` (root, `docs/`, `doc/`), or `DOXYGEN_*` variables passed to `doxygen_add_docs()` in `CMakeLists.txt` | `JAVADOC_AUTOBRIEF`, `QT_AUTOBRIEF`, `MULTILINE_CPP_IS_BRIEF` (decide whether `@brief` is needed), `EXTRACT_ALL` / `EXTRACT_PRIVATE` (what is published), `INPUT` / `EXCLUDE` (which files are documented at all), `ALIASES` (project-specific commands), `OUTPUT_LANGUAGE` |
 | Formatter | `.clang-format` | `ReflowComments` (long lines get rewrapped), `CommentPragmas` (comments it must not touch), `ColumnLimit` (wrap width), `FixNamespaceComments` (adds `// namespace foo`) |
 | Linters | `.clang-tidy`, CI workflows under `.github/workflows/` | Checks that read comments (`google-readability-todo` expects `TODO(name)`), a CI job that runs Doxygen with `WARN_AS_ERROR` |

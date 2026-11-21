@@ -7,18 +7,18 @@ description: Launches a Unity project in the Unity Editor on a chosen platform, 
 
 Open a Unity project in the right Editor version on the right platform, and remember the platform so the next launch needs no argument.
 
-Treat `$ARGUMENTS` as an optional platform and an optional project path, in either order.
+Treat the user's request as an optional platform and an optional project path, in either order.
 
 ## Asking the user
 
-- Every question to the user goes through the `AskUserQuestion` tool, never as a plain-text question at the end of a reply. The dialog can hide the reply, so each question must make sense on its own.
-- Ask as few times as possible. Don't ask what `$ARGUMENTS`, the conversation, the files or command output already answer.
-- Collect the open questions and send them in one call (up to 4 questions per call).
-- If `AskUserQuestion` is unavailable (a non-interactive run), don't guess: stop and list the questions in the reply.
+- Ask the user directly in the conversation when a decision is needed. Include enough context for the question to make sense on its own.
+- Ask as few times as possible. Don't ask what the user's request, the conversation, the files or command output already answer.
+- Group related questions in one concise message when possible.
+- If the run is non-interactive, do not guess; report the unresolved questions and stop before dependent actions.
 
 ## Step 0: Check the Unity CLI
 
-Run this first, exactly as written. The `UNITY_CLI_FTUE=1` prefix is part of the pre-approved command; without it the call asks for permission:
+Run this command first:
 
 ```sh
 UNITY_CLI_FTUE=1 unity auth status --json
@@ -31,23 +31,23 @@ UNITY_CLI_FTUE=1 unity auth status --json
 
 The project root is the folder that has `Assets/`, `Packages/`, and `ProjectSettings/ProjectVersion.txt`.
 
-1. If `$ARGUMENTS` has a path, use it.
+1. If the user's request has a path, use it.
 2. Otherwise use the working directory, then look for the nearest folder below it that matches (`Glob` `**/ProjectSettings/ProjectVersion.txt`).
-3. If several projects match, ask which one (in the same `AskUserQuestion` call as the platform, when Step 2 also needs to ask). If none, stop and say so.
+3. If several projects match, ask which one (in the same concise message to the user as the platform, when Step 2 also needs to ask). If none, stop and say so.
 
 ## Step 2: Decide the platform
 
 Resolve in this order and stop at the first hit:
 
-1. A platform in `$ARGUMENTS` or the user's request.
-2. `platform:` in `<project>/.claude/unity-launch.local.md` (see "Saved default").
-3. Ask with `AskUserQuestion`. Offer the platforms the project's installed modules support, most likely first. Do not guess.
+1. A platform named in the current request or earlier conversation.
+2. `platform:` in `<project>/.codex/unity-launch.local.md` (see "Saved default").
+3. Ask the user directly which platform to use. Offer the platforms supported by the project's installed modules, most likely first. Do not guess.
 
 Map the user's wording to a `-buildTarget` value with [references/editor-cli.md](references/editor-cli.md) (for example "Windows" → `win64`, "Mac" → `osxuniversal`). If the wording matches no value, ask.
 
 ### Saved default
 
-The default is per project. It lives in `<project>/.claude/unity-launch.local.md`:
+The default is per project. It lives in `<project>/.codex/unity-launch.local.md`:
 
 ```markdown
 ---
@@ -55,7 +55,7 @@ platform: android
 ---
 ```
 
-- When the file is missing, the platform you resolved in Step 2 becomes the default: write the file after a successful launch and say so in one line. Create `<project>/.claude/` if needed.
+- When the file is missing, the platform you resolved in Step 2 becomes the default: write the file after a successful launch and say so in one line. Create `<project>/.codex/` if needed, and remind the user to git-ignore `unity-launch.local.md` if the project does not already.
 - When the user names a platform that differs from the saved one, launch with it for this run only. Overwrite the default only if the user says to ("今後はこれをデフォルトに", "make this the default").
 - Remind the user once, when you create the file, to git-ignore `*.local.md` if the project does not already.
 
@@ -68,14 +68,14 @@ platform: android
 Outcomes:
 
 - **Found**: continue.
-- **Not installed**: tell the user which version is missing and ask (`AskUserQuestion`) before installing. If a platform module is missing too, ask about both in the same call. With the CLI, install with `unity install <version> -m <module>`; take `-c <changeset>` from `ProjectVersion.txt`'s `m_EditorVersionWithRevision` (the hash in parentheses) when the version is not in the release list. Without the CLI, tell the user to install it from Unity Hub and stop.
-- **Platform module missing** (the chosen platform needs one, such as `android`, `ios`, `webgl`; see the table in the reference): list with `unity install-modules -e <version> -l`, then ask (`AskUserQuestion`) before running `unity install-modules -e <version> -m <module> --cm`. Without the CLI, tell the user to add the module in Unity Hub.
+- **Not installed**: tell the user which version is missing and ask the user before installing. If a platform module is missing too, ask about both in the same call. With the CLI, install with `unity install <version> -m <module>`; take `-c <changeset>` from `ProjectVersion.txt`'s `m_EditorVersionWithRevision` (the hash in parentheses) when the version is not in the release list. Without the CLI, tell the user to install it from Unity Hub and stop.
+- **Platform module missing** (the chosen platform needs one, such as `android`, `ios`, `webgl`; see the table in the reference): list with `unity install-modules -e <version> -l`, then ask the user before running `unity install-modules -e <version> -m <module> --cm`. Without the CLI, tell the user to add the module in Unity Hub.
 
-Installing downloads gigabytes and may need elevation. Never install without a yes. `unity install` and `unity install-modules … -m` are deliberately not pre-approved, so they also show a permission prompt.
+Installing downloads gigabytes and may need elevation. Never install without the user's explicit approval, and follow Codex's normal command approval flow.
 
 ## Step 4: Check the project is not already open
 
-Unity allows one instance per project. If `<project>/Temp/UnityLockfile` exists and a Unity process is running (`pgrep -fl Unity`), the project is probably open. Tell the user and ask (`AskUserQuestion`) whether to continue. Do not close it: `unity close` discards unsaved work.
+Unity allows one instance per project. If `<project>/Temp/UnityLockfile` exists and a Unity process is running (`pgrep -fl Unity`), the project is probably open. Tell the user and ask the user whether to continue. Do not close it: `unity close` discards unsaved work.
 
 A stale lockfile with no process is fine to ignore.
 

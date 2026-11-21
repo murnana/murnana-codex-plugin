@@ -9,14 +9,14 @@ Restore a linear history across a GitHub stack — every branch containing the t
 
 ## Current state
 
-Run these first, each as its own Bash call, exactly as written:
+Run these first, each as its own shell command, exactly as written:
 
 ```bash
 git status --short --branch
 gh stack view --json
 ```
 
-Treat `$ARGUMENTS` as the requested mode (`--upstack`, `--downstack`, `--no-trunk`, or `sync`). With no argument, choose per Step 2.
+Treat the user's request as the requested mode (`--upstack`, `--downstack`, `--no-trunk`, or `sync`). With no argument, choose per Step 2.
 
 ## Ground rules (read first)
 
@@ -36,10 +36,10 @@ Copy this checklist into your response and tick it off:
 
 ## Asking the user
 
-- Every question to the user goes through the `AskUserQuestion` tool, never as a plain-text question at the end of a reply. This includes every "wait for approval" and every "ask how to proceed": show the plan or the failure in the reply, then call `AskUserQuestion` with options such as 「この内容で進める」 and 「修正する」. The dialog can hide the reply, so say in the question itself, in one line, what is being approved.
-- Ask as few times as possible. Don't ask what `$ARGUMENTS`, the conversation, the files or command output already answer. Where a step gives a default, use it and state it in the plan instead of asking.
-- Collect the open questions and send them in one call (up to 4 questions per call). A question that can wait goes into the approval call, not a call of its own.
-- If `AskUserQuestion` is unavailable (a non-interactive run), don't guess: stop before changing anything and list the questions in the reply.
+- Ask the user directly in the conversation when a decision is needed. For approvals, state exactly what will happen and wait for the user before taking dependent actions.
+- Ask as few times as possible. Don't ask what the user's request, the conversation, the files or command output already answer. Where a step gives a default, use it and state it instead of asking.
+- Group related open questions into one concise message. Include a question with the approval request when it can wait.
+- If the run is non-interactive, do not guess; report unresolved questions and stop before dependent actions.
 
 ## Step 1: Preconditions
 
@@ -71,7 +71,7 @@ Run the chosen command. On exit 0, go to Step 4. On exit 3 (conflict):
 2. For each file, Read the conflict hunks and identify which side is the **lower layer** (the branch being rebased onto) and which is the layer being replayed. Explain both intents to the user in one or two lines.
 3. Resolve:
    - Mechanical (both sides' intents compatible: adjacent edits, import order, renamed symbol) → Edit to keep both intents.
-   - Semantic or ambiguous (two different behaviors, deleted-vs-modified) → `AskUserQuestion` with the concrete options. Don't guess.
+   - Semantic or ambiguous (two different behaviors, deleted versus modified) → ask the user directly with the concrete options. Don't guess.
 4. `git add <resolved files>`, then `gh stack rebase --continue`.
 5. Repeat until exit 0. `rerere` (enabled by `gh stack init`) replays a resolution you already made when the same conflict reappears higher up the stack.
 6. If the user wants out at any point: `gh stack rebase --abort` restores every branch to its pre-rebase state.

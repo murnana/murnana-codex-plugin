@@ -17,4 +17,4 @@ Search in this order (mirrors GitHub's own convention: <https://docs.github.com/
 ## When multiple templates exist
 
 - If a template's filename clearly matches the nature of the change (e.g. `bug_report.md`-style naming, `feature.md`, `hotfix.md`), pick it autonomously and say which one and why.
-- If it's ambiguous, ask via `AskUserQuestion` listing the available templates by filename.
+- If it's ambiguous, ask the user directly listing the available templates by filename.

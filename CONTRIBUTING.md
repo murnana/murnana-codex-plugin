@@ -56,7 +56,7 @@
 
 1. `develop` ブランチを確認します（`git fetch origin develop`）。ない場合は、最新の `main` から `develop` を作成します。
 2. `develop` から `feature/<topic>` または `bugfix/<topic>` を切ります。
-3. プラグインのスキルや MCP 設定を変更したら、同じプラグインの `plugin.json` と、必要に応じてルートの `README.md` や `.agents/plugins/marketplace.json` も更新します。この段階ではプラグインのバージョンを上げません。
+3. プラグインのスキルや MCP 設定を変更したら、同じプラグインの `plugin.json` と `docs/plugins/<plugin-name>/` の概要・該当スキルの説明も更新します。マーケットプレイスへの追加・削除や紹介文の変更に応じて、ルートの `README.md` と `.agents/plugins/marketplace.json` も更新します。この段階ではプラグインのバージョンを上げません。
 4. `develop` 向けに PR を作り、マージします。
 
 マーケットプレイスと変更したプラグインの JSON は、次のように構文を確認できます。
@@ -67,6 +67,8 @@ python3 -m json.tool plugins/<plugin-name>/plugin.json >/dev/null
 ```
 
 Pull Request を `develop` または `main` に向けると、GitHub Actions の `Check plugins` がマーケットプレイスと全プラグインの JSON、ローカルプラグインの参照先、スキルの基本 frontmatter、README のプラグイン一覧を確認します。また、`develop` 向け PR で既存プラグインのバージョンが変わっていないことと、`main` 向けリリース PR で変更した既存プラグインのバージョンが上がっていることも確認します。
+
+ローカルでは `python3 .github/scripts/check_plugins.py` を実行して同じ構造チェックを行えます。Codex のプロジェクトフックはプラグイン関連ファイルの編集後にチェック結果を返します。`.codex/` が信頼済みのプロジェクトとして扱われ、フックを確認・信頼している場合に限り実行されます。
 
 このチェックはバージョン番号が変更内容に対して適切か、Codex Desktop で意図どおり動くかまでは判断しません。リリース PR では SemVer の上げ幅を確認し、開発 PR では引き続きローカルマーケットプレイスから動作を確認してください。
 
@@ -105,6 +107,7 @@ Git のタグと GitHub Release は使いません。プラグインごとにバ
 ## 関連ファイル
 
 - [README.md](README.md): Codex マーケットプレイスの追加と利用
+- [プラグインのドキュメント](docs/README.md): 各プラグインとスキルの概要
 - [コミットメッセージのルール](plugins/murnana-git/skills/commit/references/commit-message.md): Why を中心にした gitmoji 形式
 - [PR メッセージのルール](plugins/murnana-github/skills/pr-create/references/pr-message.md): PR のタイトルと本文
 - `plugins/<plugin-name>/THIRD_PARTY_NOTICES.md`: プラグインごとの権利表記

@@ -15,8 +15,10 @@ ROOT = Path(__file__).resolve().parents[2]
 MARKETPLACE = ROOT / ".agents/plugins/marketplace.json"
 PLUGIN_DIR = ROOT / "plugins"
 README = ROOT / "README.md"
+DOCS_DIR = ROOT / "docs/plugins"
 SEMVER = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+CLAUDE_ONLY_SKILL_FIELDS = {"allowed-tools", "disable-model-invocation", "hooks", "model", "when_to_use"}
 
 
 class Checks:
@@ -181,6 +183,9 @@ class Checks:
             self.error(relative, "must start with YAML frontmatter")
             return
         frontmatter, body = match.groups()
+        fields = set(re.findall(r"(?m)^([A-Za-z0-9_-]+):", frontmatter))
+        for field in sorted(fields & CLAUDE_ONLY_SKILL_FIELDS):
+            self.error(relative, f"frontmatter field '{field}' is Claude Code-specific; use Codex skill instructions instead")
         name_match = re.search(r"(?m)^name:\s*['\"]?([^\s'\"#]+)", frontmatter)
         description_match = re.search(r"(?m)^description:\s*(\S.*)$", frontmatter)
         if not name_match:
@@ -213,6 +218,26 @@ class Checks:
             missing = sorted(expected_names - listed)
             stale = sorted(listed - expected_names)
             self.error("README.md", f"plugin table mismatch (missing={missing}, stale={stale})")
+
+    def documentation(self, local_packages: dict[str, Path]) -> None:
+        """Check that every marketplace plugin and skill has a documentation page."""
+        documented_plugins = {path.name for path in DOCS_DIR.glob("*/")}
+        expected_plugins = set(local_packages)
+        if documented_plugins != expected_plugins:
+            missing = sorted(expected_plugins - documented_plugins)
+            stale = sorted(documented_plugins - expected_plugins)
+            self.error("docs/plugins", f"plugin documentation mismatch (missing={missing}, stale={stale})")
+
+        for name, package_dir in sorted(local_packages.items()):
+            plugin_docs = DOCS_DIR / name
+            if not (plugin_docs / "README.md").is_file():
+                self.error(plugin_docs / "README.md", "plugin overview is missing")
+            for skill_dir in sorted((package_dir / "skills").glob("*/")):
+                if not (skill_dir / "SKILL.md").is_file():
+                    continue
+                skill_path = plugin_docs / f"{skill_dir.name}.md"
+                if not skill_path.is_file():
+                    self.error(skill_path, "skill documentation page is missing")
 
     def version_policy(self, local_packages: dict[str, Path], base_ref: str, head_ref: str) -> None:
         """PR の向き先に応じて変更プラグインの版数ルールを確認する。
@@ -294,6 +319,7 @@ def main() -> int:
             if (path / "plugin.json").is_file():
                 checks.package(name, path)
         checks.readme(catalog_names)
+        checks.documentation(local_packages)
         base_ref = ""
         head_ref = ""
         if len(sys.argv) == 3:

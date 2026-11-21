@@ -36,6 +36,6 @@ Condensed from <https://docs.github.com/en/pull-requests/reference/stacked-prs-c
 
 1. **The lower layer wins on its own concern.** The layer being rebased onto is what will land first; the upper layer adapts to it.
 2. **Keep both intents when they are compatible.** Adjacent edits, import lists, and renamed-symbol call sites are mechanical: merge them.
-3. **Ask when behavior differs.** Different logic for the same case, modify-vs-delete, or a schema disagreement → present the options with `AskUserQuestion`.
+3. **Ask when behavior differs.** Different logic for the same case, modify-vs-delete, or a schema disagreement → present the options directly in the conversation.
 4. **Don't move code between layers during a rebase.** If the conflict shows a change belongs in a different layer, finish or abort the rebase first, then make that change in the right layer and rebase `--upstack`.
 5. **No conflict markers left.** Before `git add`, grep the file for `<<<<<<<`, `=======`, `>>>>>>>`.

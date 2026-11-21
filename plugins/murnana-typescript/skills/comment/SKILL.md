@@ -21,20 +21,22 @@ Follow these in every step. When a step seems to conflict with one, the rule win
 2. **Never delete, move or reword** `DIRECTIVE` comments (`// @ts-expect-error`, `// @ts-ignore`, `// eslint-disable-next-line`, `// prettier-ignore`, `/// <reference>`, `/* #__PURE__ */`, `/* webpackChunkName */` ...) or `LICENSE` comments. Do not touch an existing `TODO`/`FIXME` except to ask about a vague one. A reason for a directive goes on its own `//` line *above* the directive, never between the directive and its code.
 3. **Never invent a reason.** Every Why or Why not you write needs evidence: a commit you read (`git show` / `git log -L`), an issue reference already in the code, or the user's answer. Carry issue IDs (`#42`, `PROJ-123`) from the evidence into the comment. No hedged reasons ("probably", "may be because") and no "confirm this" placeholders in the code.
 4. **Document only what the code shows.** TypeScript has no checked exceptions: write `@throws` only for a `throw` you can see in the body or a callee whose contract you read (or hovered), with the condition taken from that code. Mention `undefined`/`null` results only for paths you can see. Write no units, ranges, defaults, complexity or side-effect claims you cannot point to in the declaration, its body, or an existing doc; a guess becomes a question.
-5. **If you cannot ask** (no `AskUserQuestion` tool, or a non-interactive run), don't stop and don't guess: leave that spot as it is and list the question in the report.
+5. **If you cannot ask** (or a non-interactive run), don't stop and don't guess: leave that spot as it is and list the question in the report.
 
 ## Working efficiently
 
-- Use Bash only for the `ts_comments.py`, `git` and `npx --no-install eslint` commands written here, exactly as written, one command per call: no shell variables, `;`, `&&`, pipes or `cd`. Other forms don't match the pre-approved tools and trigger a permission prompt. List files with Glob, search with Grep, read with Read; never `ls`, `cat`, `grep` or `find` in Bash.
+- Use the shell for repository and project commands. Keep commands narrow, read-only when possible, and within the scope of the user's request. Use the available file and search capabilities to inspect source files.
 - Send independent calls together in one message (all of Step 2's commands; Step 5's checks 1 and 2).
 - Read each target file once. After an `Edit`, don't Read the file again to confirm; the tool reports failures.
 - Code pasted into the conversation instead of a file: skip the snapshot and the script commands, apply every other step to the pasted code, and return the result in the reply.
 
+The hook environment variable `PLUGIN_ROOT` is not a skill path. Set `skill_dir` to the directory containing this loaded `SKILL.md`, and use `$skill_dir/scripts/...` to run bundled scripts.
+
 ## Step 1: Fix the scope and take a snapshot
 
-1. Target = `$ARGUMENTS` (a file, directory or declaration name). If empty, use the `.ts`/`.tsx`/`.mts`/`.cts` files from `git status --short`. If that is empty too, ask.
-2. Resolve the target to a list of files. Skip `node_modules/`, build output (`dist/`, `build/`, `lib/` or `out/` when `package.json` or `tsconfig.json` names it as output), generated files (`*.generated.ts`, `*.gen.ts`, a "generated" / "do not edit" header) and `.d.ts` files emitted by the build, unless named. For a declaration name, find its file with LSP `workspaceSymbol` if available, else Grep `(function|class|interface|type|enum|const) Name\b`.
-3. Find project settings, once: Glob `**/tsdoc.json`, `**/typedoc.json`, `**/api-extractor.json` (exclude `node_modules`), and Grep the nearest `package.json` for `typedoc`, `@microsoft/api-extractor`, `eslint-plugin-tsdoc`, `eslint-plugin-jsdoc`. Remember:
+1. Target = the user's request (a file, directory or declaration name). If empty, use the `.ts`/`.tsx`/`.mts`/`.cts` files from `git status --short`. If that is empty too, ask.
+2. Resolve the target to a list of files. Skip `node_modules/`, build output (`dist/`, `build/`, `lib/` or `out/` when `package.json` or `tsconfig.json` names it as output), generated files (`*.generated.ts`, `*.gen.ts`, a "generated" / "do not edit" header) and `.d.ts` files emitted by the build, unless named. For a declaration name, find its file with LSP `workspaceSymbol` if available, otherwise use text search `(function|class|interface|type|enum|const) Name\b`.
+3. Find project settings, once: Glob `**/tsdoc.json`, `**/typedoc.json`, `**/api-extractor.json` (exclude `node_modules`), and search the nearest `package.json` for `typedoc`, `@microsoft/api-extractor`, `eslint-plugin-tsdoc`, `eslint-plugin-jsdoc`. Remember:
    - **Link syntax**: `api-extractor.json` present → follow the link style already used in the codebase (API Extractor's parser accepts the older `{@link pkg#Foo.bar}` style); otherwise use declaration references per the reference file.
    - **Release tags** (`@public`, `@beta`, `@alpha`, `@internal`): add them only if the codebase already uses them.
    - **Doc scope**: if most non-exported top-level declarations already have `/** */`, pass `--internal` to `list` and `lint`.
@@ -43,17 +45,17 @@ Follow these in every step. When a step seems to conflict with one, the rule win
 4. Snapshot the files before any edit, and remember the printed directory:
 
    ```
-   python3 ${PLUGIN_ROOT}/skills/comment/scripts/ts_comments.py snapshot <files...>
+   python3 "$skill_dir/scripts/ts_comments.py" snapshot <files...>
    ```
 
 ## Step 2: Inventory
 
 Collect, without reading more than needed:
 
-- **Existing comments and undocumented API**: `python3 ${PLUGIN_ROOT}/skills/comment/scripts/ts_comments.py list <files...>`. It tags each comment `DOC`, `ORPHAN_DOC` (a `/** */` that documents nothing), `DIRECTIVE`, `LICENSE`, `TODO`, `FIXME`, `LINE` or `BLOCK`, then prints `UNDOCUMENTED` for each exported declaration and each non-private member of an exported class, interface or enum without a doc comment. `override` members and the later signatures of an overload are not listed: they inherit or share the doc.
-- **Existing doc-comment problems**: `python3 ${PLUGIN_ROOT}/skills/comment/scripts/ts_comments.py lint <files...>` (plus the options from Step 1). It runs its own TSDoc checks, and the `@microsoft/tsdoc` parser when the project has it installed.
+- **Existing comments and undocumented API**: `python3 "$skill_dir/scripts/ts_comments.py" list <files...>`. It tags each comment `DOC`, `ORPHAN_DOC` (a `/** */` that documents nothing), `DIRECTIVE`, `LICENSE`, `TODO`, `FIXME`, `LINE` or `BLOCK`, then prints `UNDOCUMENTED` for each exported declaration and each non-private member of an exported class, interface or enum without a doc comment. `override` members and the later signatures of an overload are not listed: they inherit or share the doc.
+- **Existing doc-comment problems**: `python3 "$skill_dir/scripts/ts_comments.py" lint <files...>` (plus the options from Step 1). It runs its own TSDoc checks, and the `@microsoft/tsdoc` parser when the project has it installed.
 - **History of odd code**: for each `LINE`/`BLOCK` comment, and each spot that looks deliberate but strange, run `git log -L <start>,<end>:<file> --format=%h%n%s%n%b -n 3` and read the commit bodies. This is where Why and Why not usually are.
-- **Callers and tests**, only for declarations whose contract is unclear from the body: LSP as in [references/lsp.md](references/lsp.md), else Grep for the name in `*.test.ts`, `*.spec.ts`, `__tests__/` and the sources. Read two or three call sites, not all.
+- **Callers and tests**, only for declarations whose contract is unclear from the body: LSP as in [references/lsp.md](references/lsp.md), otherwise use text search for the name in `*.test.ts`, `*.spec.ts`, `__tests__/` and the sources. Read two or three call sites, not all.
 
 Then Read each target file once, in full.
 
@@ -80,7 +82,7 @@ Decide each line with this table:
 | `ORPHAN_DOC` | Above a declaration but separated by another `/** */`: merge them into one doc comment (keep the text). Inside a function body or before a statement: turn `/**` into `//` (or `/*`), keeping the text, then classify the text like any other comment. Never delete it unread. |
 | Commented-out code, change history, author/date notes | Delete; version control keeps them. Commented-out code with a reason for keeping it → ask. |
 
-Batch every question for the user into one `AskUserQuestion` call (up to 4 questions; one per spot; offer 「理由はない / 分からない」 as an option). Apply the answers before Step 4.
+Batch related questions into one concise message (offer 「理由はない / 分からない」 as an option). Apply the answers before Step 4.
 
 ## Step 4: Edit
 
@@ -119,9 +121,9 @@ Batch every question for the user into one `AskUserQuestion` call (up to 4 quest
 
 Run each check, fix what your edits caused, and re-run until clean, at most 3 rounds:
 
-1. `python3 ${PLUGIN_ROOT}/skills/comment/scripts/ts_comments.py check --base <snapshot dir> <files...>`: every file must print `OK`. A `CODE` line means you changed code or a string: undo it. A `DIRECTIVE` or `LICENSE` line means you broke rule 2: restore that comment exactly where it was.
-2. `python3 ${PLUGIN_ROOT}/skills/comment/scripts/ts_comments.py lint <files...>` (same options as Step 2): no `ERROR` lines in comments you wrote or touched, and no `WARN` lines you caused. Leave pre-existing findings in comments you didn't touch for the report.
-   - `LINK_UNRESOLVED` means the link target is not declared or imported in that file. Confirm it exists (LSP `workspaceSymbol` or Grep), then keep the link and say so in the report, or fix the reference.
+1. `python3 "$skill_dir/scripts/ts_comments.py" check --base <snapshot dir> <files...>`: every file must print `OK`. A `CODE` line means you changed code or a string: undo it. A `DIRECTIVE` or `LICENSE` line means you broke rule 2: restore that comment exactly where it was.
+2. `python3 "$skill_dir/scripts/ts_comments.py" lint <files...>` (same options as Step 2): no `ERROR` lines in comments you wrote or touched, and no `WARN` lines you caused. Leave pre-existing findings in comments you didn't touch for the report.
+   - `LINK_UNRESOLVED` means the link target is not declared or imported in that file. Confirm it exists (LSP `workspaceSymbol` or text search), then keep the link and say so in the report, or fix the reference.
    - `SKIP tsdoc-parser` means the project lacks `@microsoft/tsdoc`; the script's own checks still ran. Say so in the report.
 3. If Step 1 found an ESLint TSDoc/JSDoc plugin: `npx --no-install eslint <files...>`. Fix comment findings you caused; ignore findings about code.
 4. Re-run `list` and confirm every `UNDOCUMENTED` line in scope is gone, or listed in the report with the reason it was left.
