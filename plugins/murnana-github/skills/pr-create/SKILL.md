@@ -93,7 +93,7 @@ Stack mode: use `gh stack submit --auto` + `gh pr edit` per [references/stack-mo
 - Write the approved body to a temporary file first, then pass that file to `gh`. This keeps Japanese text and line breaks intact and keeps the `gh` call a single plain command:
   1. Run `git rev-parse --absolute-git-dir` and use `<that dir>/PR_BODY.md` as the path. It lives inside `.git/`, so it is never committed, and it is overwritten on the next run.
   2. Write the body there using the available file-editing capability, exactly as approved.
-  3. Run `gh pr create --title "<title>" --body-file <that path>` as its own shell command.
+  3. Invoke `gh pr create` with a structured argument list: `gh`, `pr`, `create`, `--title`, then the approved title as one literal argument, followed by `--body-file` and the body-file path as one literal argument. Do not construct shell source containing the title; if the available execution capability cannot pass literal arguments, stop and ask the user rather than attempting shell quoting.
 - Never pass a multi-line body as a `--body` argument, through `$(...)`, or on stdin with a heredoc.
 - Use `--draft` only if the user asked for a draft; do not ask by default.
 - If no assignee is specified (neither by the template nor by the user), add `--assignee @me` so the skill's operator is assigned automatically.

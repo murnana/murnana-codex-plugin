@@ -59,11 +59,7 @@ gh stack submit --auto [--remote <name>]
 Then read the new PR numbers with `gh stack view --json`, replace every `#<branch-name>` placeholder with that branch's `#<pr.number>` (the only change allowed after approval), and apply the messages to each target:
 
 1. Write that target's body with the `Write` tool to `<git dir>/PR_BODY.md` (the git dir from `git rev-parse --absolute-git-dir`; overwrite it for each target).
-2. Run, as a Bash call of its own:
-
-   ```bash
-   gh pr edit <n> --title "<title>" --add-assignee @me --body-file <git dir>/PR_BODY.md
-   ```
+2. Invoke `gh pr edit` with a structured argument list: `gh`, `pr`, `edit`, `<n>`, `--title`, then the approved title as one literal argument, followed by `--add-assignee`, `@me`, `--body-file`, and the body-file path as literal arguments. Do not construct shell source containing the title; if the available execution capability cannot pass literal arguments, stop and ask the user rather than attempting shell quoting.
 
 - Never pass the body as a multi-line `--body` argument, through `$(...)`, or on stdin with a heredoc.
 - Drop `--add-assignee @me` when the template or the user specified an assignee (assign them instead).

@@ -181,7 +181,7 @@ Note what isn't there: no `@return` on the constructor, no description of how th
 
 SKILL.md Steps 2 and 5 run `scripts/check_comments.py`. What it does, so its findings make sense:
 
-- Runs Doxygen on the target files only, with the project's Doxyfile (auto-detected at `Doxyfile`, `docs/Doxyfile` or `doc/Doxyfile`) plus warning options: `WARN_IF_UNDOCUMENTED`, `WARN_IF_DOC_ERROR`, `WARN_IF_INCOMPLETE_DOC`, `WARN_NO_PARAMDOC`, and `EXTRACT_ALL = NO` (which would otherwise silence undocumented-member warnings). Output goes to a temporary directory that is deleted afterwards.
+- Runs Doxygen on the target files only, with the checker's own configuration and warning options: `WARN_IF_UNDOCUMENTED`, `WARN_IF_DOC_ERROR`, `WARN_IF_INCOMPLETE_DOC`, `WARN_NO_PARAMDOC`, and `EXTRACT_ALL = NO` (which would otherwise silence undocumented-member warnings). It never includes or executes a project Doxyfile, because Doxygen configuration can contain command-backed filters. Output goes to a temporary directory that is deleted afterwards.
 - Generates HTML as well as XML: with XML alone, Doxygen 1.9.8 prints false "parameters ... are not documented" warnings (verified).
 - Reads the XML for what Doxygen accepts without a warning: documented entities hidden by a missing `@file` or an undocumented namespace, an empty brief, `///` inside a function body, and `@return` on a function that returns nothing.
 - Runs `clang++ -fsyntax-only -Wdocumentation -Wdocumentation-unknown-command` on each file when clang is installed, with include paths and `-std` from `compile_commands.json` if present. GCC has no equivalent. If a file doesn't compile standalone, the summary says so.
