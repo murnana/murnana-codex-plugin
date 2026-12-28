@@ -20,6 +20,8 @@ GitHubでの作業を支援するツールです。
 
 プラグインの設定は `plugin.json`、各スキルの手順は `skills/<skill-name>/SKILL.md` にあります。スキル固有の補足資料やスクリプトは、それぞれの `references/` と `scripts/` に置きます。
 
+PRのタイトルは、シェル文字列に展開せず `gh` のリテラル引数として渡します。
+
 ## 更新
 
 このプラグインの変更時は、関連するスキルの説明をこの `docs/plugins/` 以下のページにも反映してください。バージョン更新と確認手順は [CONTRIBUTING.md](../../../CONTRIBUTING.md) に従います。

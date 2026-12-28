@@ -85,11 +85,7 @@ Show, for every layer bottom to top: PR number, branch, new title, and the full 
 Run `git rev-parse --absolute-git-dir` once; the body file is `<that dir>/PR_BODY.md` (inside `.git/`, so it is never committed). Then, for each approved layer:
 
 1. Write the layer's body to that file with the `Write` tool, exactly as approved (overwrite it for each layer).
-2. Run, as its own shell command:
-
-   ```bash
-   gh pr edit <n> --title "<title>" --body-file <git dir>/PR_BODY.md
-   ```
+2. Invoke `gh pr edit` with a structured argument list: `gh`, `pr`, `edit`, `<n>`, `--title`, then the approved title as one literal argument, followed by `--body-file` and the body-file path as literal arguments. Do not construct shell source containing the title; if the available execution capability cannot pass literal arguments, stop and ask the user rather than attempting shell quoting.
 
 - Never pass the body as a multi-line `--body` argument, through `$(...)`, or on stdin with a heredoc.
 - If `assignees` was empty and the user didn't say otherwise, add `--add-assignee @me` in the same call.

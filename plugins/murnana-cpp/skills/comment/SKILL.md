@@ -47,7 +47,7 @@ The hook environment variable `PLUGIN_ROOT` is not a skill path. Set `skill_dir`
 Collect, without reading more than needed:
 
 - **Existing comments**: `python3 "$skill_dir/scripts/cpp_comments.py" list <files...>`. It tags each comment `DOC`, `LICENSE`, `DIRECTIVE`, `TODO`, `FIXME`, `LINE` or `BLOCK`.
-- **Undocumented API and doc-comment problems**: `python3 "$skill_dir/scripts/check_comments.py" <files...>`. It runs Doxygen (and clang `-Wdocumentation` when a compilation database exists) with options that avoid false warnings, and prints `path:line: [check] message`.
+- **Undocumented API and doc-comment problems**: `python3 "$skill_dir/scripts/check_comments.py" <files...>`. It runs Doxygen with its own target-only configuration (never a project Doxyfile) and clang `-Wdocumentation` when a compilation database exists, then prints `path:line: [check] message`.
 - **History of odd code**: for each `LINE`/`BLOCK` comment, and each spot that looks deliberate but strange (an odd constant, a surprising container, a workaround), run `git log -L <start>,<end>:<file> --format=%h%n%s%n%b -n 3` and read the commit bodies. This is where Why and Why not usually are. Check the reason still matches the current code.
 - **Callers and tests**, only for declarations whose contract is unclear from the body: LSP `findReferences` if available, otherwise use text search for the name. Read two or three call sites, not all.
 

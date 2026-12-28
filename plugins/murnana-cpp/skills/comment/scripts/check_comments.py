@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check C++ doc comments with Doxygen (and clang, when available).
 
-Usage: check_comments.py [--doxyfile PATH | --no-doxyfile] FILE...
+Usage: check_comments.py FILE...
 
 Run from the repository root. Prints one line per finding,
 "path:line: [check] message", then a summary line.
@@ -21,7 +21,6 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
-DOXYFILE_CANDIDATES = ["Doxyfile", "docs/Doxyfile", "doc/Doxyfile"]
 SOURCE_EXTS = {".c", ".cc", ".cpp", ".cxx", ".c++"}
 HEADER_EXTS = {".h", ".hh", ".hpp", ".hxx", ".h++", ".ipp", ".inl"}
 ADVISORY = re.compile(r"(parameters|return type) of member .* (is|are) not documented$")
@@ -38,12 +37,10 @@ def text_of(elem):
     return "".join(elem.itertext()).strip() if elem is not None else ""
 
 
-def run_doxygen(files, doxyfile, outdir):
+def run_doxygen(files, outdir):
     """Run Doxygen on the files and return its warning lines."""
     logfile = os.path.join(outdir, "warnings.log")
     lines = []
-    if doxyfile:
-        lines.append("@INCLUDE = " + os.path.abspath(doxyfile))
     lines += [
         "INPUT = " + " ".join('"%s"' % os.path.abspath(f) for f in files),
         "EXCLUDE =",
@@ -262,9 +259,6 @@ def clang_findings(files, targets):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("files", nargs="+")
-    group = parser.add_mutually_exclusive_group()
-    group.add_argument("--doxyfile", help="project Doxyfile to include (default: auto-detect)")
-    group.add_argument("--no-doxyfile", action="store_true", help="use Doxygen's defaults")
     args = parser.parse_args()
 
     missing = [f for f in args.files if not os.path.isfile(f)]
@@ -273,22 +267,16 @@ def main():
         return 2
     targets = {os.path.abspath(f) for f in args.files}
 
-    doxyfile = None
-    if args.doxyfile:
-        doxyfile = args.doxyfile
-    elif not args.no_doxyfile:
-        doxyfile = next((c for c in DOXYFILE_CANDIDATES if os.path.isfile(c)), None)
-
     findings, notes = [], []
     status = 0
     if shutil.which("doxygen"):
         outdir = tempfile.mkdtemp(prefix="check-comments-")
         try:
-            findings += doxygen_findings(run_doxygen(args.files, doxyfile, outdir), targets)
+            findings += doxygen_findings(run_doxygen(args.files, outdir), targets)
             findings += structure_findings(os.path.join(outdir, "xml"), targets)
         finally:
             shutil.rmtree(outdir, ignore_errors=True)
-        notes.append("Doxyfile: " + (doxyfile or "none (Doxygen defaults)"))
+        notes.append("Doxygen: isolated checker configuration (project Doxyfile is not executed)")
     else:
         notes.append("doxygen not found: install it (e.g. `apt install doxygen`, `brew install doxygen`) for the main check")
         status = 2
