@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "murnana-rust",
+  "version": "0.0.2",
+  "description": "Rust 開発の補助セット(コードコメントとドキュメントコメントを書くスキル、コードレビューとテストケースを書くスキルとサブエージェント)",
+  "author": {
+    "name": "murnana"
+  },
+  "repository": "https://github.com/murnana/murnana-codex-plugin",
+  "license": "0BSD",
+  "keywords": [
+    "rust",
+    "comment",
+    "rustdoc",
+    "review",
+    "test",
+    "tdd",
+    "cargo-test"
+  ]
+}

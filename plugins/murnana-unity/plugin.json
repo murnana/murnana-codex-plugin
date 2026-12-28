@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "murnana-unity",
+  "version": "0.2.3",
+  "description": "Helpers for working with the Unity Editor (launch a project on a chosen platform, check work against Unity's terms, etc.)",
+  "author": {
+    "name": "murnana"
+  },
+  "repository": "https://github.com/murnana/murnana-codex-plugin",
+  "license": "0BSD",
+  "keywords": [
+    "unity",
+    "editor",
+    "cli",
+    "launch",
+    "build target",
+    "terms",
+    "compliance"
+  ]
+}

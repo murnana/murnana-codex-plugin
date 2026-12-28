@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "murnana-kotlin",
+  "version": "0.1.1",
+  "description": "Kotlin のコードを書くためのツールキット(KDoc とコードコメントを書くスキル、コードレビューとテストケースを書くスキルとサブエージェント)",
+  "author": {
+    "name": "murnana"
+  },
+  "repository": "https://github.com/murnana/murnana-codex-plugin",
+  "license": "0BSD",
+  "keywords": [
+    "kotlin",
+    "comment",
+    "kdoc",
+    "review",
+    "test",
+    "tdd",
+    "junit",
+    "kotest"
+  ]
+}

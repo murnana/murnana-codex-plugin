@@ -1,0 +1,18 @@
+{
+  "description": "Validate the Codex plugin catalog after plugin-related edits.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "^(apply_patch|Edit|Write)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/check_plugin_edits.py\"",
+            "statusMessage": "Checking plugin files",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
